@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Abra seu Código!!!, Programando, devopando e deixando minha barba mais fofinha">
+    <meta name="description" content="Abra seu Código!!!, Codando, nadando, jogando world of warcraft e seguindo a vida">
 
         <link rel="alternate"  href="http://blog.abraseucodigo.com.br/feeds/all.atom.xml" type="application/atom+xml" title="Abra seu Código!!! Full Atom Feed"/>
 
-        <title>Como criar seu PaaS com Tsuru // Abra seu Código!!! // Programando, devopando e deixando minha barba mais fofinha</title>
+        <title>Como criar seu PaaS com Tsuru // Abra seu Código!!! // Codando, nadando, jogando world of warcraft e seguindo a vida</title>
 
 
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/pure/0.3.0/pure-min.css">
@@ -34,7 +34,7 @@
                         <img class="avatar" alt="Rafael Henrique da Silva Correia" src="http://www.gravatar.com/avatar/ed7e6b96c041beb6d2e86b48c74a2055">
                 </a>
                 <h2 class="article-info">Rafael Henrique da Silva Correia</h2>
-                <small class="about-author">Pythonista, Gopher, Linuxista, Gamer, Devopeiro e bebedor de Cerveja</small>
+                <small class="about-author">Pythonista, Linuxista, Gamer e Nadador</small>
                 <h5>Published</h5>
                 <p>setembro 22, 2015</p>
                 <a href="/">&larr;Home</a>
@@ -106,9 +106,8 @@
 <h2>Problemas encontrados logo no começo</h2>
 <p>No repositório do <a href="https://github.com/tsuru/now">github do Tsuru Now</a> tem algumas informações faltantes a respeito da compatibilidade com os Sistemas operacionais. Lá no README ele menciona que este script funciona em Debian e Ubuntu, mas não diz a versão <img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/pensive.png">.</p>
 <p>Eu como um bom paranóico amante de Debian, fui logo criando um droplet na Digital Ocean com o Debian mais novo que encontrei o 8.1~8.2 (Jessie Stable), ai rodei o script conforme manda o README:</p>
-<div class="highlight"><pre><span></span># curl -sL https://raw.githubusercontent.com/tsuru/now/master/run.bash | bash
-</pre></div>
-
+<div class="highlight"><pre><span></span><code># curl -sL https://raw.githubusercontent.com/tsuru/now/master/run.bash | bash
+</code></pre></div>
 
 <p>Coisa linda pra se ver.... massss... não consegui nem ir até 50% da instalação, logo de cara falta o pacote linux-image-extras-* no Debian, e adicionar repositórios começa a ficar meio impraticável pois eu como um bom paranóico, acredito, que se ele não está no repositório main alguma razão deve ter.</p>
 <p>Eis que pensei <em>"pooo... se não vai Debian, os caras devem gostar de Ubuntu... vamos de Ubuntu"</em>, ai novamente como um bom paranóico fui logo escolhendo a versão MAIS NOVA do Ubuntu, a versão 15.04 x64.... e adivinhem?? Problema de novo.... se não me engano com o mesmo pacote.</p>
@@ -117,54 +116,50 @@
 <p>Ai começa meu instinto de programador maluco e fui depurando a parada. Pelo que pude ver o script não estava pegando meu ip externo adequadamente.</p>
 <h2>Variáveis/adaptação e funcionamento completo</h2>
 <p>Como o Tsuru Now não conseguia pegar meu ip corretamente fui lá e comecei a testar coisas de modo que fizesse o filho da mãe funcionar. Eis que por fim eu consegui, e vou dar a receita de bolo pra vocês. Clone o repositório do Tsuru Now inicialmente:</p>
-<div class="highlight"><pre><span></span><span class="err">#</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="n">clone</span><span class="w"> </span><span class="n">git</span><span class="nv">@github</span><span class="p">.</span><span class="nl">com</span><span class="p">:</span><span class="n">tsuru</span><span class="o">/</span><span class="n">now</span><span class="p">.</span><span class="n">git</span><span class="w"></span>
-</pre></div>
-
+<div class="highlight"><pre><span></span><code><span class="err">#</span><span class="w"> </span><span class="n">git</span><span class="w"> </span><span class="n">clone</span><span class="w"> </span><span class="n">git</span><span class="nv">@github</span><span class="p">.</span><span class="nl">com</span><span class="p">:</span><span class="n">tsuru</span><span class="o">/</span><span class="n">now</span><span class="p">.</span><span class="n">git</span>
+</code></pre></div>
 
 <p>Nas primeiras linhas do script chamado <code>run.bash</code> tem algumas variáveis interessantes:</p>
-<div class="highlight"><pre><span></span><span class="mf">1</span><span class="w">  </span><span class="err">#!</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">bash</span><span class="w"> </span><span class="o">-</span><span class="n">ue</span><span class="w"></span>
+<div class="highlight"><pre><span></span><code><span class="mf">1</span><span class="w">  </span><span class="err">#!</span><span class="o">/</span><span class="n">bin</span><span class="o">/</span><span class="n">bash</span><span class="w"> </span><span class="o">-</span><span class="n">ue</span>
 <span class="mf">2</span><span class="w"> </span>
-<span class="mf">3</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">Copyright</span><span class="w"> </span><span class="mf">2015</span><span class="w"> </span><span class="n">tsuru</span><span class="o">-</span><span class="n">now</span><span class="w"> </span><span class="n">authors</span><span class="mf">.</span><span class="w"> </span><span class="n">All</span><span class="w"> </span><span class="n">rights</span><span class="w"> </span><span class="n">reserved</span><span class="mf">.</span><span class="w"></span>
-<span class="mf">4</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">Use</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="kr">go</span><span class="n">verned</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">BSD</span><span class="o">-</span><span class="n">style</span><span class="w"></span>
-<span class="mf">5</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">license</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">can</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">LICENSE</span><span class="w"> </span><span class="n">file</span><span class="mf">.</span><span class="w"></span>
+<span class="mf">3</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">Copyright</span><span class="w"> </span><span class="mf">2015</span><span class="w"> </span><span class="n">tsuru</span><span class="o">-</span><span class="n">now</span><span class="w"> </span><span class="n">authors</span><span class="mf">.</span><span class="w"> </span><span class="n">All</span><span class="w"> </span><span class="n">rights</span><span class="w"> </span><span class="n">reserved</span><span class="mf">.</span>
+<span class="mf">4</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">Use</span><span class="w"> </span><span class="n">of</span><span class="w"> </span><span class="n">this</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="n">code</span><span class="w"> </span><span class="n">is</span><span class="w"> </span><span class="kr">go</span><span class="n">verned</span><span class="w"> </span><span class="n">by</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="n">BSD</span><span class="o">-</span><span class="n">style</span>
+<span class="mf">5</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="n">license</span><span class="w"> </span><span class="n">that</span><span class="w"> </span><span class="n">can</span><span class="w"> </span><span class="n">be</span><span class="w"> </span><span class="n">found</span><span class="w"> </span><span class="n">in</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">LICENSE</span><span class="w"> </span><span class="n">file</span><span class="mf">.</span>
 <span class="mf">6</span><span class="w"> </span>
-<span class="mf">7</span><span class="w">  </span><span class="n">set</span><span class="w"> </span><span class="o">-</span><span class="n">eu</span><span class="w"></span>
-<span class="mf">8</span><span class="w"></span>
-<span class="mf">9</span><span class="w">  </span><span class="n">release</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-<span class="mf">10</span><span class="w"> </span><span class="n">codename</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-<span class="mf">11</span><span class="w"> </span><span class="n">host_ip</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-<span class="mf">12</span><span class="w"> </span><span class="n">private_ip</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-<span class="mf">13</span><span class="w"> </span><span class="n">host_name</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-<span class="mf">14</span><span class="w"> </span><span class="n">set_interface</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-<span class="mf">15</span><span class="w"> </span><span class="n">is_debug</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-<span class="mf">16</span><span class="w"> </span><span class="n">docker_node</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-<span class="mf">17</span><span class="w"> </span><span class="n">set_interface</span><span class="o">=</span><span class="s">&quot;&quot;</span><span class="w"></span>
-</pre></div>
-
+<span class="mf">7</span><span class="w">  </span><span class="n">set</span><span class="w"> </span><span class="o">-</span><span class="n">eu</span>
+<span class="mf">8</span>
+<span class="mf">9</span><span class="w">  </span><span class="n">release</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+<span class="mf">10</span><span class="w"> </span><span class="n">codename</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+<span class="mf">11</span><span class="w"> </span><span class="n">host_ip</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+<span class="mf">12</span><span class="w"> </span><span class="n">private_ip</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+<span class="mf">13</span><span class="w"> </span><span class="n">host_name</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+<span class="mf">14</span><span class="w"> </span><span class="n">set_interface</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+<span class="mf">15</span><span class="w"> </span><span class="n">is_debug</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+<span class="mf">16</span><span class="w"> </span><span class="n">docker_node</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+<span class="mf">17</span><span class="w"> </span><span class="n">set_interface</span><span class="o">=</span><span class="s">&quot;&quot;</span>
+</code></pre></div>
 
 <p>Destas 17 linhas as variáveis que resolveram minha vida foram <code>host_ip</code> e <code>private_ip</code>, nestas duas eu setei meu ip <strong>EXTERNO (ou seja o ip que a galera de fora da sua rede vê)</strong>, caso você tenha dúvidas qual é seu ip externo recomendo olhar no site <a href="https://www.whatismyip.com/">What Is My Ip?</a> que lá ele vai te mostrar o seu ip externo(mas faz o favor de olhar da máquina que você está instalando o Tsuru <img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/joy.png">).</p>
 <p>Feito isso rodei o script novamente da seguinte maneira (você precisará executar como root, ou usando sudo):</p>
-<div class="highlight"><pre><span></span># bash run.bash --host-ip &lt;meu ip externo&gt; | tee log_run.log
-</pre></div>
+<div class="highlight"><pre><span></span><code><span class="gh">#</span> bash run.bash --host-ip &lt;meu ip externo&gt; | tee log_run.log
+</code></pre></div>
 
-
-<p>Troque &lt;meu ip externo> pelo seu ip externo. </p>
+<p>Troque &lt;meu ip externo&gt; pelo seu ip externo. </p>
 <p>Executando esse comando vá tomar banho, comer, tomar café ou outra coisa desse tipo, pois vai demorar um pouco (calculo pelo menos uns 15 minutos caso você não use um hd SSD).</p>
 <p>Usei o comando <code>| tee log_run.log</code> para que ele gere um arquivo contendo todo output (erros e não erros) do script, se você quiser analisar depois como foi a instalação ficará mais fácil você ler este arquivo.</p>
 <h2>Finish him!</h2>
 <p>Se tudo correr bem ao fim dessa execução seu Tsuru já vai estar funcionando de forma básica pronta para testes bacaninhas. É importante em um primeiro momento alterar a senha do admin e rodar <code>source ~/.bashrc</code> conforme manda o próprio Tsuru Now:</p>
-<div class="highlight"><pre><span></span><span class="err">########################</span><span class="w"> </span><span class="n">DONE</span><span class="err">!</span><span class="w"> </span><span class="err">########################</span><span class="w"></span>
+<div class="highlight"><pre><span></span><code><span class="err">########################</span><span class="w"> </span><span class="nx">DONE</span><span class="p">!</span><span class="w"> </span><span class="err">########################</span>
 
-<span class="ow">Some</span><span class="w"> </span><span class="n">information</span><span class="w"> </span><span class="n">about</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="n">tsuru</span><span class="w"> </span><span class="nl">installation</span><span class="p">:</span><span class="w"></span>
+<span class="nx">Some</span><span class="w"> </span><span class="nx">information</span><span class="w"> </span><span class="nx">about</span><span class="w"> </span><span class="nx">your</span><span class="w"> </span><span class="nx">tsuru</span><span class="w"> </span><span class="nx">installation</span><span class="p">:</span>
 
-<span class="k">Admin</span><span class="w"> </span><span class="k">user</span><span class="err">:</span><span class="w"> </span><span class="k">admin</span><span class="nv">@example</span><span class="p">.</span><span class="n">com</span><span class="w"></span>
-<span class="k">Admin</span><span class="w"> </span><span class="nl">password</span><span class="p">:</span><span class="w"> </span><span class="n">admin123</span><span class="w"> </span><span class="p">(</span><span class="n">PLEASE</span><span class="w"> </span><span class="n">CHANGE</span><span class="w"> </span><span class="nl">RUNNING</span><span class="p">:</span><span class="w"> </span><span class="n">tsuru</span><span class="w"> </span><span class="n">change</span><span class="o">-</span><span class="n">password</span><span class="p">)</span><span class="w"></span>
-<span class="n">Target</span><span class="w"> </span><span class="nl">address</span><span class="p">:</span><span class="w"> </span><span class="nl">http</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">meu</span><span class="w"> </span><span class="n">ip</span><span class="w"> </span><span class="n">externo</span><span class="o">&gt;</span><span class="err">:</span><span class="mi">8080</span><span class="w"></span>
-<span class="n">Dashboard</span><span class="w"> </span><span class="nl">address</span><span class="p">:</span><span class="w"> </span><span class="nl">http</span><span class="p">:</span><span class="o">//&lt;</span><span class="n">meu</span><span class="w"> </span><span class="n">ip</span><span class="w"> </span><span class="n">externo</span><span class="o">&gt;</span><span class="err">:</span><span class="mi">32768</span><span class="w"></span>
+<span class="nx">Admin</span><span class="w"> </span><span class="nx">user</span><span class="p">:</span><span class="w"> </span><span class="nx">admin</span><span class="err">@</span><span class="nx">example</span><span class="p">.</span><span class="nx">com</span>
+<span class="nx">Admin</span><span class="w"> </span><span class="nx">password</span><span class="p">:</span><span class="w"> </span><span class="nx">admin123</span><span class="w"> </span><span class="p">(</span><span class="nx">PLEASE</span><span class="w"> </span><span class="nx">CHANGE</span><span class="w"> </span><span class="nx">RUNNING</span><span class="p">:</span><span class="w"> </span><span class="nx">tsuru</span><span class="w"> </span><span class="nx">change</span><span class="o">-</span><span class="nx">password</span><span class="p">)</span>
+<span class="nx">Target</span><span class="w"> </span><span class="nx">address</span><span class="p">:</span><span class="w"> </span><span class="nx">http</span><span class="p">:</span><span class="c1">//&lt;meu ip externo&gt;:8080</span>
+<span class="nx">Dashboard</span><span class="w"> </span><span class="nx">address</span><span class="p">:</span><span class="w"> </span><span class="nx">http</span><span class="p">:</span><span class="c1">//&lt;meu ip externo&gt;:32768</span>
 
-<span class="n">You</span><span class="w"> </span><span class="n">should</span><span class="w"> </span><span class="n">run</span><span class="w"> </span><span class="err">`</span><span class="n">source</span><span class="w"> </span><span class="o">~/</span><span class="p">.</span><span class="n">bashrc</span><span class="err">`</span><span class="w"> </span><span class="k">on</span><span class="w"> </span><span class="n">your</span><span class="w"> </span><span class="k">current</span><span class="w"> </span><span class="n">terminal</span><span class="p">.</span><span class="w"></span>
-</pre></div>
-
+<span class="nx">You</span><span class="w"> </span><span class="nx">should</span><span class="w"> </span><span class="nx">run</span><span class="w"> </span><span class="err">`</span><span class="nx">source</span><span class="w"> </span><span class="o">~/</span><span class="p">.</span><span class="nx">bashrc</span><span class="err">`</span><span class="w"> </span><span class="nx">on</span><span class="w"> </span><span class="nx">your</span><span class="w"> </span><span class="nx">current</span><span class="w"> </span><span class="nx">terminal</span><span class="p">.</span>
+</code></pre></div>
 
 <p>Para alterar a senha você poderá usar o comando <code>tsuru change-password</code>. Após você ter seu PaaS instalado e funcional recomendo assistir o vídeo do Andrews para dar seus primeiros passinhos utilizando o tsuru-cli, um vídeo ótimo para começar é este <a href="https://www.youtube.com/watch?v=YD3iNEBb4t0">tsuru - fazendo deploys de forma simples e divertida</a>.</p>
 <p>Espero que tenha gostado do post, deixe seus comentários ali embaixo <img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/point_down.png">.</p>

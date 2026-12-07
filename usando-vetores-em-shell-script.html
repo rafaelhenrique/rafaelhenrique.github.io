@@ -3,11 +3,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Abra seu Código!!!, Programando, devopando e deixando minha barba mais fofinha">
+    <meta name="description" content="Abra seu Código!!!, Codando, nadando, jogando world of warcraft e seguindo a vida">
 
         <link rel="alternate"  href="http://blog.abraseucodigo.com.br/feeds/all.atom.xml" type="application/atom+xml" title="Abra seu Código!!! Full Atom Feed"/>
 
-        <title>Usando vetores em Shell Script // Abra seu Código!!! // Programando, devopando e deixando minha barba mais fofinha</title>
+        <title>Usando vetores em Shell Script // Abra seu Código!!! // Codando, nadando, jogando world of warcraft e seguindo a vida</title>
 
 
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/pure/0.3.0/pure-min.css">
@@ -34,7 +34,7 @@
                         <img class="avatar" alt="Rafael Henrique da Silva Correia" src="http://www.gravatar.com/avatar/ed7e6b96c041beb6d2e86b48c74a2055">
                 </a>
                 <h2 class="article-info">Rafael Henrique da Silva Correia</h2>
-                <small class="about-author">Pythonista, Gopher, Linuxista, Gamer, Devopeiro e bebedor de Cerveja</small>
+                <small class="about-author">Pythonista, Linuxista, Gamer e Nadador</small>
                 <h5>Published</h5>
                 <p>janeiro 09, 2018</p>
                 <a href="/">&larr;Home</a>
@@ -75,10 +75,10 @@
 <p>Vamos a um exemplo didático disso, imagine que eu gostaria de pegar a primeira coluna de um csv e criar pastas/diretórios com esses nomes:</p>
 <div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 
-<span class="nv">FIRST_COLUMN</span><span class="o">=(</span> <span class="k">$(</span>awk -F<span class="s2">&quot;,&quot;</span> <span class="s1">&#39;(NR&gt;1){print $1}&#39;</span> arquivo.csv<span class="k">)</span> <span class="o">)</span>
+<span class="nv">FIRST_COLUMN</span><span class="o">=(</span><span class="w"> </span><span class="k">$(</span>awk<span class="w"> </span>-F<span class="s2">&quot;,&quot;</span><span class="w"> </span><span class="s1">&#39;(NR&gt;1){print $1}&#39;</span><span class="w"> </span>arquivo.csv<span class="k">)</span><span class="w"> </span><span class="o">)</span>
 
-<span class="k">for</span><span class="o">((</span><span class="nv">cont</span><span class="o">=</span><span class="m">0</span><span class="p">;</span>cont&lt;<span class="si">${#</span><span class="nv">FIRST_COLUMN</span><span class="p">[@]</span><span class="si">}</span><span class="p">;</span>cont++<span class="o">))</span><span class="p">;</span> <span class="k">do</span>
-    mkdir <span class="si">${</span><span class="nv">FIRST_COLUMN</span><span class="p">[</span><span class="nv">$cont</span><span class="p">]</span><span class="si">}</span>
+<span class="k">for</span><span class="o">((</span><span class="nv">cont</span><span class="o">=</span><span class="m">0</span><span class="p">;</span>cont&lt;<span class="si">${#</span><span class="nv">FIRST_COLUMN</span><span class="p">[@]</span><span class="si">}</span><span class="p">;</span>cont++<span class="o">))</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<span class="w">    </span>mkdir<span class="w"> </span><span class="si">${</span><span class="nv">FIRST_COLUMN</span><span class="p">[</span><span class="nv">$cont</span><span class="p">]</span><span class="si">}</span>
 <span class="k">done</span>
 </pre></div>
 <p>Considerando que a estrutura do meu arquivo csv fosse algo parecido com isso abaixo:</p>

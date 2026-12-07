@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Abra seu Código!!!</title><link href="http://blog.abraseucodigo.com.br/" rel="alternate"></link><link href="http://blog.abraseucodigo.com.br/feeds/all.atom.xml" rel="self"></link><id>http://blog.abraseucodigo.com.br/</id><updated>2018-02-01T00:05:00-02:00</updated><entry><title>Como gerenciar minhas senhas?</title><link href="http://blog.abraseucodigo.com.br/como-gerenciar-minhas-senhas.html" rel="alternate"></link><published>2018-02-01T00:05:00-02:00</published><updated>2018-02-01T00:05:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-02-01:/como-gerenciar-minhas-senhas.html</id><summary type="html">&lt;p class="first last"&gt;Mostrando um pouquinho do gpg, oathtool e pwgen que eu uso para gerenciar minhas senhas&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Abra seu Código!!!</title><link href="http://blog.abraseucodigo.com.br/" rel="alternate"/><link href="http://blog.abraseucodigo.com.br/feeds/all.atom.xml" rel="self"/><id>http://blog.abraseucodigo.com.br/</id><updated>2018-02-01T00:05:00-02:00</updated><entry><title>Como gerenciar minhas senhas?</title><link href="http://blog.abraseucodigo.com.br/como-gerenciar-minhas-senhas.html" rel="alternate"/><published>2018-02-01T00:05:00-02:00</published><updated>2018-02-01T00:05:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-02-01:/como-gerenciar-minhas-senhas.html</id><summary type="html">&lt;p class="first last"&gt;Mostrando um pouquinho do gpg, oathtool e pwgen que eu uso para gerenciar minhas senhas&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Esses dias em uma call no Hangout com alguns colegas estive falando sobre senhas, gpg, two-factor-authentication e essas coisas.&lt;/p&gt;
 &lt;p&gt;Eis que pensei que esse papo rápido deveria virar um post detalhado, pois percebi que muitos dos colegas que ali falavam comigo não conheciam algumas palavrinhas mágicas que eu estava falando.&lt;/p&gt;
 &lt;p&gt;Nesse post vou explicar o que EU faço para gerenciar minhas senhas, se vocês quiserem usar TUDO que eu falar aqui fiquem a vontade, a maioria das ferramentas aqui citadas funcionam lindamente em ambientes Linux, não faço ideia se vão funcionar em Mac OSX e Windows.&lt;/p&gt;
 &lt;div class="section" id="como-gerar-senhas-seguras"&gt;
 &lt;h2&gt;Como gerar senhas seguras?&lt;/h2&gt;
 &lt;p&gt;Gosto bastante de um comandinho mágico chamado &lt;cite&gt;pwgen&lt;/cite&gt; que é facilmente instalado pelo pacote de mesmo nome em sistemas Debian-like pelo comando apt-get:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;sudo apt-get install pwgen
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;pwgen
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Este comando é muito simples de usar, basta abrir um terminar e digitar o seu respectivo nome:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen
@@ -32,26 +32,26 @@
 &lt;span class="go"&gt;pah1Oe0w Xiec1vie quee2Aeb neXe0ahl choh2Oan nai0Uhae iek8pahG iu1ohZ7u&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Ele vai gerar uma pancada de senhas exatamente como demostrado acima. Porém tem outros parâmetros bem legais, exemplos:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;# &lt;/span&gt;gera uma senha somente
-&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen -1
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;# &lt;/span&gt;gera&lt;span class="w"&gt; &lt;/span&gt;uma&lt;span class="w"&gt; &lt;/span&gt;senha&lt;span class="w"&gt; &lt;/span&gt;somente
+&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen&lt;span class="w"&gt; &lt;/span&gt;-1
 &lt;span class="go"&gt;zoh1So3D&lt;/span&gt;
 
-&lt;span class="gp"&gt;# &lt;/span&gt;gera uma senha simples de &lt;span class="m"&gt;20&lt;/span&gt; caracteres
-&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen -1 &lt;span class="m"&gt;20&lt;/span&gt;
+&lt;span class="gp"&gt;# &lt;/span&gt;gera&lt;span class="w"&gt; &lt;/span&gt;uma&lt;span class="w"&gt; &lt;/span&gt;senha&lt;span class="w"&gt; &lt;/span&gt;simples&lt;span class="w"&gt; &lt;/span&gt;de&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;20&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;caracteres
+&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen&lt;span class="w"&gt; &lt;/span&gt;-1&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;20&lt;/span&gt;
 &lt;span class="go"&gt;iesheiquaesae0uGhuK5&lt;/span&gt;
 
-&lt;span class="gp"&gt;# &lt;/span&gt;gerar senhas mais complexas para serem memorizadas com o parâmetro -s
-&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen -s -1 &lt;span class="m"&gt;20&lt;/span&gt;
+&lt;span class="gp"&gt;# &lt;/span&gt;gerar&lt;span class="w"&gt; &lt;/span&gt;senhas&lt;span class="w"&gt; &lt;/span&gt;mais&lt;span class="w"&gt; &lt;/span&gt;complexas&lt;span class="w"&gt; &lt;/span&gt;para&lt;span class="w"&gt; &lt;/span&gt;serem&lt;span class="w"&gt; &lt;/span&gt;memorizadas&lt;span class="w"&gt; &lt;/span&gt;com&lt;span class="w"&gt; &lt;/span&gt;o&lt;span class="w"&gt; &lt;/span&gt;parâmetro&lt;span class="w"&gt; &lt;/span&gt;-s
+&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen&lt;span class="w"&gt; &lt;/span&gt;-s&lt;span class="w"&gt; &lt;/span&gt;-1&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;20&lt;/span&gt;
 &lt;span class="go"&gt;rtUyok8K5nFdcWQpuHZU&lt;/span&gt;
 
-&lt;span class="gp"&gt;# &lt;/span&gt;gerar senhas com símbolos
-&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen -1 -y
+&lt;span class="gp"&gt;# &lt;/span&gt;gerar&lt;span class="w"&gt; &lt;/span&gt;senhas&lt;span class="w"&gt; &lt;/span&gt;com&lt;span class="w"&gt; &lt;/span&gt;símbolos
+&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen&lt;span class="w"&gt; &lt;/span&gt;-1&lt;span class="w"&gt; &lt;/span&gt;-y
 &lt;span class="go"&gt;ieShe&amp;quot;c8&lt;/span&gt;
 
-&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen -1 -y &lt;span class="m"&gt;20&lt;/span&gt;
+&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen&lt;span class="w"&gt; &lt;/span&gt;-1&lt;span class="w"&gt; &lt;/span&gt;-y&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;20&lt;/span&gt;
 &lt;span class="go"&gt;eiriaraidee8Naecaap~&lt;/span&gt;
 
-&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen -1 -y &lt;span class="m"&gt;20&lt;/span&gt; -s
+&lt;span class="gp"&gt;$ &lt;/span&gt;pwgen&lt;span class="w"&gt; &lt;/span&gt;-1&lt;span class="w"&gt; &lt;/span&gt;-y&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;20&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;-s
 &lt;span class="go"&gt;_7kwgl7tu1QEb#^Qz/K&amp;gt;&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Perceba atentamente que os parâmetros podem ser combinados para gerar senhas mais complexas.&lt;/p&gt;
@@ -60,10 +60,10 @@
 &lt;h2&gt;Como guardar minhas senhas?&lt;/h2&gt;
 &lt;p&gt;Eu utilizo a um tempinho o comando &lt;cite&gt;gpg&lt;/cite&gt; para fazer isso. O &lt;cite&gt;gpg&lt;/cite&gt; parte integrante do pacote &lt;cite&gt;gnupg&lt;/cite&gt; e se você quiser saber mais sobre essa história pode dar uma &lt;a class="reference external" href="https://pt.wikipedia.org/wiki/GNU_Privacy_Guard"&gt;lida aqui&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Para instalar o comando &lt;cite&gt;gpg&lt;/cite&gt; via apt-get é muito simples:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;sudo apt-get install gnupg
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;gnupg
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Porém vale lembrar que na maioria das distribuições do Linux atualmente este comando vem instalado por padrão. Após a instalação suponha que eu temos um arquivo chamado &lt;cite&gt;passwords&lt;/cite&gt; e vou exibir seu conteúdo:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;cat passwords
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;cat&lt;span class="w"&gt; &lt;/span&gt;passwords
 &lt;span class="go"&gt;serviço xpto&lt;/span&gt;
 &lt;span class="go"&gt;usuário: teste&lt;/span&gt;
 &lt;span class="go"&gt;senha: 12345&lt;/span&gt;
@@ -74,17 +74,12 @@
 &lt;span class="go"&gt;--------&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Vou encriptar esse arquivo com uma senha mestra usando o &lt;cite&gt;gpg&lt;/cite&gt; (nesta etapa a senha mestra será solicitada):&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;gpg -c passwords
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;gpg&lt;span class="w"&gt; &lt;/span&gt;-c&lt;span class="w"&gt; &lt;/span&gt;passwords
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Após a execução deste comando acima um novo arquivo será gerado nomeado como &lt;cite&gt;passwords.gpg&lt;/cite&gt; este arquivo é a saída encriptada com o &lt;cite&gt;gpg&lt;/cite&gt;. Mostrando seu conteúdo (abaixo) podemos ver que realmente ele está encriptado:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;cat passwords.gpg
-&lt;span class="go"&gt;&amp;lt;jӘ�h1��ҁ�(ߠ+����a����&lt;/span&gt;
-&lt;span class="go"&gt;                          7l3_�۔F�&amp;gt;��,;g��z2�qk�g`ZE�-�i��w��k���������X�d)��O���o�igi�)7&amp;gt;&lt;/span&gt;
-&lt;span class="go"&gt;                                                                                             ˳&lt;/span&gt;
-&lt;span class="go"&gt;�E~�3���Q̿4�  �[x+48�&amp;amp;�̋6g-��Xd�&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
+&lt;img alt="arquivo encriptado" src="images/como-gerenciar-minhas-senhas/01.png" /&gt;
 &lt;p&gt;A saída será esse monte de caracteres estranhos conforme mostrado acima. Para que nós consigamos ler esse arquivo novamente podemos executar novamente o comando &lt;cite&gt;gpg&lt;/cite&gt; conforme mostrado abaixo (você deverá informar a senha mestra nesta etapa, caso você não a tenha informado durante esta &amp;quot;seção de shell&amp;quot;):&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;gpg -d passwords.gpg
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;gpg&lt;span class="w"&gt; &lt;/span&gt;-d&lt;span class="w"&gt; &lt;/span&gt;passwords.gpg
 &lt;span class="go"&gt;gpg: AES encrypted data&lt;/span&gt;
 &lt;span class="go"&gt;gpg: encrypted with 1 passphrase&lt;/span&gt;
 &lt;span class="go"&gt;serviço xpto&lt;/span&gt;
@@ -97,7 +92,7 @@
 &lt;span class="go"&gt;--------&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Pronto! Feito isso agora podemos apagar o arquivo antigo chamado &lt;cite&gt;passwords&lt;/cite&gt; e ficamos com o arquivo &lt;cite&gt;passwords.gpg&lt;/cite&gt; criptografado que só eu tenho a senha. Vamos remover:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;rm passwords
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;rm&lt;span class="w"&gt; &lt;/span&gt;passwords
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Eu recomendo como &amp;quot;boas práticas&amp;quot; no uso do &lt;cite&gt;gpg&lt;/cite&gt;:&lt;/p&gt;
 &lt;ol class="arabic simple"&gt;
@@ -118,13 +113,13 @@ Eu sou um usuário de um serviço X e uso autenticação por dois fatores e para
 &lt;p&gt;É uma verdade que todo serviço que disponibiliza autenticação por dois fatores também te disponibiliza tokens de recuperação para o caso de acontecerem tragédias (como assaltos) e você perder o &amp;quot;app autenticador&amp;quot; com seus tokens todos.&lt;/p&gt;
 &lt;p&gt;Porém tem outra opção para você mesmo gerenciar/gerar seus tokens! Você construir sua própria ferramenta gerenciadora/geradora de tokens!&lt;/p&gt;
 &lt;p&gt;Quem me deu essa dica foi meu amigo &lt;a class="reference external" href="https://disqus.com/by/jaimeasnchezhidalg/"&gt;Jayme&lt;/a&gt;. E pra falar a verdade você nem vai construir tanta coisa assim, pois existe um utilitário de linha de comando que te ajuda a fazer isso. Vamos começar instalando o pacote &lt;cite&gt;oauthtool&lt;/cite&gt;:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;sudo apt-get install oathtool
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;sudo&lt;span class="w"&gt; &lt;/span&gt;apt-get&lt;span class="w"&gt; &lt;/span&gt;install&lt;span class="w"&gt; &lt;/span&gt;oathtool
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Legal! Instalado! Agora vamos testar:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool --base32 --totp &lt;span class="s2"&gt;&amp;quot;xablaus&amp;quot;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool&lt;span class="w"&gt; &lt;/span&gt;--base32&lt;span class="w"&gt; &lt;/span&gt;--totp&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;xablaus&amp;quot;&lt;/span&gt;
 &lt;span class="go"&gt;865242&lt;/span&gt;
 
-&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool --base32 --totp &lt;span class="s2"&gt;&amp;quot;xablaus&amp;quot;&lt;/span&gt;
+&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool&lt;span class="w"&gt; &lt;/span&gt;--base32&lt;span class="w"&gt; &lt;/span&gt;--totp&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;xablaus&amp;quot;&lt;/span&gt;
 &lt;span class="go"&gt;376849&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Percebam que a cada vez que eu executei este comando com a secret &lt;cite&gt;xablaus&lt;/cite&gt; ele me gerou um código. Este código seria o nosso token válido para autenticação por dois fatores.&lt;/p&gt;
@@ -132,10 +127,10 @@ Eu sou um usuário de um serviço X e uso autenticação por dois fatores e para
 &lt;p&gt;Quando eu uso este aplicativo apontando para um código QR que os serviços de 2FA me dão eu tenho algo parecido com isso:&lt;/p&gt;
 &lt;img alt="imagem da app QR Reader" class="align-center" src="images/como-gerenciar-minhas-senhas.png" /&gt;
 &lt;p&gt;Baseado no link retornado do QR Code você deverá usar somente a parte do secret que seria o código &lt;cite&gt;HKAOMWCXK6NCVIX7XHUIABCSYC3J42MQWBBDPHG2GKRELBTT5YISYYUULA7ZPOQD&lt;/cite&gt;, com esse código em mãos podemos usar o comando &lt;cite&gt;oathtool&lt;/cite&gt;:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool --base32 --totp &lt;span class="s2"&gt;&amp;quot;HKAOMWCXK6NCVIX7XHUIABCSYC3J42MQWBBDPHG2GKRELBTT5YISYYUULA7ZPOQD&amp;quot;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool&lt;span class="w"&gt; &lt;/span&gt;--base32&lt;span class="w"&gt; &lt;/span&gt;--totp&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;HKAOMWCXK6NCVIX7XHUIABCSYC3J42MQWBBDPHG2GKRELBTT5YISYYUULA7ZPOQD&amp;quot;&lt;/span&gt;
 &lt;span class="go"&gt;866946&lt;/span&gt;
 
-&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool --base32 --totp &lt;span class="s2"&gt;&amp;quot;HKAOMWCXK6NCVIX7XHUIABCSYC3J42MQWBBDPHG2GKRELBTT5YISYYUULA7ZPOQD&amp;quot;&lt;/span&gt;
+&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool&lt;span class="w"&gt; &lt;/span&gt;--base32&lt;span class="w"&gt; &lt;/span&gt;--totp&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;HKAOMWCXK6NCVIX7XHUIABCSYC3J42MQWBBDPHG2GKRELBTT5YISYYUULA7ZPOQD&amp;quot;&lt;/span&gt;
 &lt;span class="go"&gt;640765&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Como vocês podem ver na imagem esse código eu gerei a partir da minha conta pessoal da Amazon Web Services (obviamente que não estou usando este no momento senão meio mundo agora estaria tentando me invadir neste momento), para que sejam gerados tokens de outros serviços o mesmo procedimento poderia ser usado tranquilamente.&lt;/p&gt;
@@ -150,7 +145,7 @@ Eu sou um usuário de um serviço X e uso autenticação por dois fatores e para
 &lt;/ul&gt;
 &lt;p&gt;Espero que tenham gostado do post! Deixem seus comentários ai abaixo que a gente continua a conversa.&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="gpg"></category><category term="oathtool"></category><category term="pwgen"></category><category term="segurança"></category><category term="senhas"></category></entry><entry><title>Usando vetores em Shell Script</title><link href="http://blog.abraseucodigo.com.br/usando-vetores-em-shell-script.html" rel="alternate"></link><published>2018-01-09T20:33:00-02:00</published><updated>2018-01-09T20:33:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-09:/usando-vetores-em-shell-script.html</id><summary type="html">&lt;p class="first last"&gt;Como usar vetores em Shell Script e como eles podem me ajudar?&lt;/p&gt;
+</content><category term="Senhas"/><category term="gpg"/><category term="oathtool"/><category term="pwgen"/><category term="segurança"/><category term="senhas"/></entry><entry><title>Usando vetores em Shell Script</title><link href="http://blog.abraseucodigo.com.br/usando-vetores-em-shell-script.html" rel="alternate"/><published>2018-01-09T20:33:00-02:00</published><updated>2018-01-09T20:33:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-09:/usando-vetores-em-shell-script.html</id><summary type="html">&lt;p class="first last"&gt;Como usar vetores em Shell Script e como eles podem me ajudar?&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Eu assumo! Eu sou um shelleiro!&lt;/p&gt;
 &lt;p&gt;Gosto muito de Shell Script e já cheguei a trabalhar cerca de 2 anos programando com Shell Script em uma empresa muito massa chamada &lt;a class="reference external" href="http://www.automalogica.com.br/"&gt;Automalógica&lt;/a&gt;, onde eu desenvolvia scripts em Shell para geração de bases de um sistema &lt;a class="reference external" href="https://pt.wikipedia.org/wiki/Sistemas_de_Supervis%C3%A3o_e_Aquisi%C3%A7%C3%A3o_de_Dados"&gt;SCADA&lt;/a&gt; em específico chamado &lt;a class="reference external" href="http://www.cepel.br/produtos/sage-sistema-aberto-de-gerenciamento-de-energia.htm"&gt;SAGE&lt;/a&gt;, muitos e muitos parsers desenvolvidos.&lt;/p&gt;
 &lt;p&gt;Como eu gosto muito de Shell sempre vejo algumas vantagens no seu uso como:&lt;/p&gt;
@@ -166,10 +161,10 @@ Eu sou um usuário de um serviço X e uso autenticação por dois fatores e para
 &lt;p&gt;Vamos a um exemplo didático disso, imagine que eu gostaria de pegar a primeira coluna de um csv e criar pastas/diretórios com esses nomes:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="ch"&gt;#!/bin/bash&lt;/span&gt;
 
-&lt;span class="nv"&gt;FIRST_COLUMN&lt;/span&gt;&lt;span class="o"&gt;=(&lt;/span&gt; &lt;span class="k"&gt;$(&lt;/span&gt;awk -F&lt;span class="s2"&gt;&amp;quot;,&amp;quot;&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;(NR&amp;gt;1){print $1}&amp;#39;&lt;/span&gt; arquivo.csv&lt;span class="k"&gt;)&lt;/span&gt; &lt;span class="o"&gt;)&lt;/span&gt;
+&lt;span class="nv"&gt;FIRST_COLUMN&lt;/span&gt;&lt;span class="o"&gt;=(&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;$(&lt;/span&gt;awk&lt;span class="w"&gt; &lt;/span&gt;-F&lt;span class="s2"&gt;&amp;quot;,&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;(NR&amp;gt;1){print $1}&amp;#39;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;arquivo.csv&lt;span class="k"&gt;)&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;)&lt;/span&gt;
 
-&lt;span class="k"&gt;for&lt;/span&gt;&lt;span class="o"&gt;((&lt;/span&gt;&lt;span class="nv"&gt;cont&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;cont&amp;lt;&lt;span class="si"&gt;${#&lt;/span&gt;&lt;span class="nv"&gt;FIRST_COLUMN&lt;/span&gt;&lt;span class="p"&gt;[@]&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;cont++&lt;span class="o"&gt;))&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt; &lt;span class="k"&gt;do&lt;/span&gt;
-    mkdir &lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nv"&gt;FIRST_COLUMN&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="nv"&gt;$cont&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;
+&lt;span class="k"&gt;for&lt;/span&gt;&lt;span class="o"&gt;((&lt;/span&gt;&lt;span class="nv"&gt;cont&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="m"&gt;0&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;cont&amp;lt;&lt;span class="si"&gt;${#&lt;/span&gt;&lt;span class="nv"&gt;FIRST_COLUMN&lt;/span&gt;&lt;span class="p"&gt;[@]&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;cont++&lt;span class="o"&gt;))&lt;/span&gt;&lt;span class="p"&gt;;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;do&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;mkdir&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="si"&gt;${&lt;/span&gt;&lt;span class="nv"&gt;FIRST_COLUMN&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="nv"&gt;$cont&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;&lt;span class="si"&gt;}&lt;/span&gt;
 &lt;span class="k"&gt;done&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Considerando que a estrutura do meu arquivo csv fosse algo parecido com isso abaixo:&lt;/p&gt;
@@ -249,7 +244,7 @@ teste2
 &lt;p&gt;Conta aqui pra nós depois nos comments pra que você precisou usar ou está afim de usar Shell Script e seus vetores ;)&lt;/p&gt;
 &lt;p&gt;Flw!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="shell script"></category><category term="bash"></category><category term="shell"></category></entry><entry><title>systemd um caso de amor e ódio</title><link href="http://blog.abraseucodigo.com.br/systemd-amor-e-odio.html" rel="alternate"></link><published>2018-01-07T12:04:00-02:00</published><updated>2018-01-07T12:04:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-07:/systemd-amor-e-odio.html</id><summary type="html">&lt;p class="first last"&gt;Por que amar e odiar o systemd?&lt;/p&gt;
+</content><category term="Shell Script"/><category term="shell script"/><category term="bash"/><category term="shell"/></entry><entry><title>systemd um caso de amor e ódio</title><link href="http://blog.abraseucodigo.com.br/systemd-amor-e-odio.html" rel="alternate"/><published>2018-01-07T12:04:00-02:00</published><updated>2018-01-07T12:04:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-07:/systemd-amor-e-odio.html</id><summary type="html">&lt;p class="first last"&gt;Por que amar e odiar o systemd?&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Um fato é que na computação tudo muda a todo instante e mudanças sempre devem ser analisadas e estudadas antes de termos uma opinião.&lt;/p&gt;
 &lt;p&gt;Eu já odiei systemd pois não tinha parado para estudar e sempre tentava fazer as coisas utilizando o SysV Init e pensava que tudo ia funcionar, porém OS DOIS SÃO MUITO DIFERENTES! Não adianta ficar com raiva do systemd, basta entender que ele é uma outra coisa e que ele não é o SysV Init ai você começará a gostar dele :D.&lt;/p&gt;
 &lt;p&gt;Quando estudei para a minha primeira certificação &lt;a class="reference external" href="http://www.lpi.org/"&gt;LPI&lt;/a&gt; as distribuições GNU/Linux como um todo usavam o padrão de inicialização do sistema SysV Init, hoje isso mudou e a maioria das distribuições usam o padrão systemd.&lt;/p&gt;
@@ -342,14 +337,14 @@ systemctl -a
 &lt;p&gt;Gostou? Deixa seu comment ai ;)&lt;/p&gt;
 &lt;p&gt;Flw!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="linux"></category><category term="systemd"></category></entry><entry><title>Ponteiros são legais</title><link href="http://blog.abraseucodigo.com.br/ponteiros-sao-legais.html" rel="alternate"></link><published>2018-01-06T19:03:00-02:00</published><updated>2018-01-06T19:03:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-06:/ponteiros-sao-legais.html</id><summary type="html">&lt;p class="first last"&gt;Veja aqui como ponteiros em Golang são legais!&lt;/p&gt;
+</content><category term="Linux"/><category term="linux"/><category term="systemd"/></entry><entry><title>Ponteiros são legais</title><link href="http://blog.abraseucodigo.com.br/ponteiros-sao-legais.html" rel="alternate"/><published>2018-01-06T19:03:00-02:00</published><updated>2018-01-06T19:03:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-06:/ponteiros-sao-legais.html</id><summary type="html">&lt;p class="first last"&gt;Veja aqui como ponteiros em Golang são legais!&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;A pouco comecei a estudar a &lt;a class="reference external" href="https://golang.org/"&gt;linguagem Go&lt;/a&gt; e como comecei bem no nível iniciante eu estou estudando os tipos e as estruturas de dados da linguagem. Achei bem legal o funcionamento da passagem de valor para as funções, TODO valor passado por padrão para uma função não altera o &amp;quot;objeto&amp;quot; original. Hein? Não entendeu? Vamos lá...&lt;/p&gt;
 &lt;div class="section" id="exemplo-de-passagem-de-valores-para-uma-funcao"&gt;
 &lt;h2&gt;Exemplo de passagem de valores para uma função&lt;/h2&gt;
 &lt;p&gt;Imagine que você vai fazer uma função bem bobinha que incrementa números, você teria algo assim:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="n"&gt;package&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;
 
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
 
 &lt;span class="n"&gt;func&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
     &lt;span class="n"&gt;number&lt;/span&gt; &lt;span class="o"&gt;:=&lt;/span&gt; &lt;span class="mi"&gt;10&lt;/span&gt;
@@ -372,7 +367,7 @@ number: 0xc42001c0d0 - 20
 &lt;p&gt;Usei o &lt;cite&gt;%p&lt;/cite&gt; para exibir o endereço de memória da variável number. Agora veja que curioso quando exibimos o endereço de memória dentro da função &lt;cite&gt;increment&lt;/cite&gt;:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="n"&gt;package&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;
 
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
 
 &lt;span class="n"&gt;func&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
     &lt;span class="n"&gt;number&lt;/span&gt; &lt;span class="o"&gt;:=&lt;/span&gt; &lt;span class="mi"&gt;10&lt;/span&gt;
@@ -402,7 +397,7 @@ number: 0xc42001c0d0 - 20
 &lt;p&gt;Vamos dar uma pequena mudada no programinha:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="n"&gt;package&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;
 
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
 
 &lt;span class="n"&gt;func&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
     &lt;span class="n"&gt;number&lt;/span&gt; &lt;span class="o"&gt;:=&lt;/span&gt; &lt;span class="mi"&gt;10&lt;/span&gt;
@@ -427,7 +422,7 @@ number: 0xc42009a000 - 20
 &lt;p&gt;Bacana né? Gostou? Deixa seu comentário ai ;)&lt;/p&gt;
 &lt;p&gt;Flw!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="go"></category><category term="golang"></category><category term="ponteiros"></category></entry><entry><title>Não guarde conhecimento! Compartilhe!</title><link href="http://blog.abraseucodigo.com.br/nao-guarde-conhecimento-compartilhe.html" rel="alternate"></link><published>2018-01-03T23:52:00-02:00</published><updated>2018-01-03T23:52:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-03:/nao-guarde-conhecimento-compartilhe.html</id><summary type="html">&lt;p class="first last"&gt;Compartilhe! Compartilhe! E compartilhe!&lt;/p&gt;
+</content><category term="Golang"/><category term="go"/><category term="golang"/><category term="ponteiros"/></entry><entry><title>Não guarde conhecimento! Compartilhe!</title><link href="http://blog.abraseucodigo.com.br/nao-guarde-conhecimento-compartilhe.html" rel="alternate"/><published>2018-01-03T23:52:00-02:00</published><updated>2018-01-03T23:52:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-03:/nao-guarde-conhecimento-compartilhe.html</id><summary type="html">&lt;p class="first last"&gt;Compartilhe! Compartilhe! E compartilhe!&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Estive pensando muito sobre as minhas atitudes como desenvolvedor de software e também como pessoa. Cheguei a conclusão que eu sou um cara perfeccionista a um nível muito extremo e gostaria de explicar por que isso não deve acontecer com as pessoas de modo geral.&lt;/p&gt;
 &lt;div class="section" id="feito-e-melhor-que-perfeito"&gt;
 &lt;h2&gt;Feito é melhor que perfeito&lt;/h2&gt;
@@ -453,7 +448,7 @@ number: 0xc42009a000 - 20
 &lt;img alt="bilu" src="images/nao-guarde-conhecimento-compartilhe/01.jpg" /&gt;
 &lt;p&gt;PS: A parte do Bilú foi só pela zueira mesmo hahaha, se não conhecem o ET Bilú vale a pena clicar no link.&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="conhecimento"></category><category term="perfeccionismo"></category><category term="opinião"></category></entry><entry><title>Melhorando seus logs com Elasticsearch + Kibana + Logstash</title><link href="http://blog.abraseucodigo.com.br/melhorando-seus-logs-com-elk.html" rel="alternate"></link><published>2018-01-03T23:50:00-02:00</published><updated>2018-01-03T23:50:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-03:/melhorando-seus-logs-com-elk.html</id><summary type="html">&lt;p class="first last"&gt;Deixe seus logs mais legíveis, rastreáveis e bonitos&lt;/p&gt;
+</content><category term="Opinião"/><category term="conhecimento"/><category term="perfeccionismo"/><category term="opinião"/></entry><entry><title>Melhorando seus logs com Elasticsearch + Kibana + Logstash</title><link href="http://blog.abraseucodigo.com.br/melhorando-seus-logs-com-elk.html" rel="alternate"/><published>2018-01-03T23:50:00-02:00</published><updated>2018-01-03T23:50:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-03:/melhorando-seus-logs-com-elk.html</id><summary type="html">&lt;p class="first last"&gt;Deixe seus logs mais legíveis, rastreáveis e bonitos&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Em meu último post &lt;a class="reference external" href="http://blog.abraseucodigo.com.br/a-importancia-de-um-log.html"&gt;A importância de um log&lt;/a&gt; expliquei um pouco porque é importante ter logs em uma aplicação.&lt;/p&gt;
 &lt;p&gt;Neste post demonstrarei como centralizar seus logfiles usando a stack ELK (Elasticsearch + Logstash + Kibana). Existem ferramentas que já salvam o log da aplicação diretamente no Logstash, este não será o foco deste post, quem sabe um próximo ;).&lt;/p&gt;
 &lt;p&gt;AVISO IMPORTANTE: Faz algum tempo que venho guardando este post, e mesmo ele estando incompleto (me desculpem pelo perfeccionismo) já vou postar logo, pois eu mesmo sinto falta de ler o que está aqui, já precisei subir essa stack 2 vezes e tive que consultar um arquivo markdown meio feio. Então colaborem! Quando quiserem me perguntem qualquer coisa sobre o assunto e estarei disposto a ajudar e a melhorar o que escrevi aqui.&lt;/p&gt;
@@ -852,7 +847,7 @@ output:
 &lt;p&gt;Pela minha análise preliminar se ele não alcança algum host ele não sobe log pra nenhum.&lt;/p&gt;
 &lt;p&gt;Para depurar a conexão SSL: &lt;a class="reference external" href="https://www.elastic.co/guide/en/beats/filebeat/current/configuring-tls-logstash.html"&gt;https://www.elastic.co/guide/en/beats/filebeat/current/configuring-tls-logstash.html&lt;/a&gt;&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="logstash"></category><category term="kibana"></category><category term="filebeat"></category><category term="elasticsearch"></category><category term="log"></category></entry><entry><title>A importância de um log</title><link href="http://blog.abraseucodigo.com.br/a-importancia-de-um-log.html" rel="alternate"></link><published>2017-01-14T10:43:00-02:00</published><updated>2017-01-14T10:43:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2017-01-14:/a-importancia-de-um-log.html</id><summary type="html">&lt;p class="first last"&gt;O que é log? E pra que logar?&lt;/p&gt;
+</content><category term="Log"/><category term="python"/><category term="logstash"/><category term="kibana"/><category term="filebeat"/><category term="elasticsearch"/><category term="log"/></entry><entry><title>A importância de um log</title><link href="http://blog.abraseucodigo.com.br/a-importancia-de-um-log.html" rel="alternate"/><published>2017-01-14T10:43:00-02:00</published><updated>2017-01-14T10:43:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2017-01-14:/a-importancia-de-um-log.html</id><summary type="html">&lt;p class="first last"&gt;O que é log? E pra que logar?&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Imagine que você criou uma aplicação Web (independente da linguagem de programação) e que durante o seu desenvolvimento você usou &lt;a class="reference external" href="https://pt.wikipedia.org/wiki/Test_Driven_Development"&gt;TDD&lt;/a&gt; bem certinho, como deve ser. Usando &lt;a class="reference external" href="https://en.wikipedia.org/wiki/Code_coverage"&gt;testes de cobertura&lt;/a&gt; junto ao TDD você consegue garantir que um determinado percentual do seu código está assegurado pelos testes que você escreveu, e isso é lindo!&lt;/p&gt;
 &lt;p&gt;Porém o que você não consegue garantir com TDD é se o teu usuário final está acessando sua aplicação da maneira que você programou para ele acessar, exceções sempre vão acontecer meu amigo! Esta é a vida dura de um desenvolvedor.&lt;/p&gt;
 &lt;p&gt;Seja por um desvio de comunicação entre quem programa e quem irá usar o programa, ou seja por um deslize qualquer que você como programador tenha cometido, exceções sempre irão acontecer, não adianta falar que não!&lt;/p&gt;
@@ -887,19 +882,19 @@ output:
 &lt;div class="section" id="saindo-um-pouco-da-teoria-e-indo-para-a-pratica"&gt;
 &lt;h2&gt;Saindo um pouco da teoria e indo para a prática&lt;/h2&gt;
 &lt;p&gt;Vamos imaginar que já temos um programa que é nada mais nada menos do que uma calculadora:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;add&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;add&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;+&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
 
 
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;mul&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;mul&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
 
 
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;sub&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;sub&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
 
 
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;div&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;div&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="k"&gt;try&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
         &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;/&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
     &lt;span class="k"&gt;except&lt;/span&gt; &lt;span class="ne"&gt;ZeroDivisionError&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
@@ -934,27 +929,27 @@ None
 &lt;h2&gt;Como logar as ações da nossa calculadora?&lt;/h2&gt;
 &lt;p&gt;Para isso vamos usar o módulo &lt;a class="reference external" href="https://docs.python.org/3/howto/logging.html"&gt;logger&lt;/a&gt; embutido (built-in) no Python.&lt;/p&gt;
 &lt;p&gt;Vamos ver como fica:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;  &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;logging&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt; &lt;span class="mi"&gt;1&lt;/span&gt;  &lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;logging&lt;/span&gt;
  &lt;span class="mi"&gt;2&lt;/span&gt;  &lt;span class="n"&gt;logging&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;basicConfig&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;filename&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;mycalculator.log&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;level&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="n"&gt;logging&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;DEBUG&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
  &lt;span class="mi"&gt;3&lt;/span&gt;                      &lt;span class="nb"&gt;format&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt;&lt;span class="si"&gt;%(asctime)s&lt;/span&gt;&lt;span class="s1"&gt; &lt;/span&gt;&lt;span class="si"&gt;%(levelname)s&lt;/span&gt;&lt;span class="s1"&gt; &lt;/span&gt;&lt;span class="si"&gt;%(funcName)s&lt;/span&gt;&lt;span class="s1"&gt; =&amp;gt; &lt;/span&gt;&lt;span class="si"&gt;%(message)s&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
  &lt;span class="mi"&gt;4&lt;/span&gt;
  &lt;span class="mi"&gt;5&lt;/span&gt;
- &lt;span class="mi"&gt;6&lt;/span&gt;  &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;add&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+ &lt;span class="mi"&gt;6&lt;/span&gt;  &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;add&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
  &lt;span class="mi"&gt;7&lt;/span&gt;      &lt;span class="n"&gt;logging&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;debug&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;paramethers: x=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;, y=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;format&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
  &lt;span class="mi"&gt;8&lt;/span&gt;      &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;+&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
  &lt;span class="mi"&gt;9&lt;/span&gt;
 &lt;span class="mi"&gt;10&lt;/span&gt;
-&lt;span class="mi"&gt;11&lt;/span&gt;  &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;mul&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="mi"&gt;11&lt;/span&gt;  &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;mul&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
 &lt;span class="mi"&gt;12&lt;/span&gt;      &lt;span class="n"&gt;logging&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;debug&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;paramethers: x=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;, y=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;format&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
 &lt;span class="mi"&gt;13&lt;/span&gt;      &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;*&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
 &lt;span class="mi"&gt;14&lt;/span&gt;
 &lt;span class="mi"&gt;15&lt;/span&gt;
-&lt;span class="mi"&gt;16&lt;/span&gt;  &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;sub&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="mi"&gt;16&lt;/span&gt;  &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;sub&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
 &lt;span class="mi"&gt;17&lt;/span&gt;      &lt;span class="n"&gt;logging&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;debug&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;paramethers: x=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;, y=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;format&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
 &lt;span class="mi"&gt;18&lt;/span&gt;      &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;-&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
 &lt;span class="mi"&gt;19&lt;/span&gt;
 &lt;span class="mi"&gt;20&lt;/span&gt;
-&lt;span class="mi"&gt;21&lt;/span&gt;  &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;div&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="mi"&gt;21&lt;/span&gt;  &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;div&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
 &lt;span class="mi"&gt;22&lt;/span&gt;      &lt;span class="k"&gt;try&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
 &lt;span class="mi"&gt;23&lt;/span&gt;          &lt;span class="n"&gt;logging&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;debug&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;paramethers: x=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;, y=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;format&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
 &lt;span class="mi"&gt;24&lt;/span&gt;          &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;/&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
@@ -1013,7 +1008,7 @@ ZeroDivisionError: division by zero
 &lt;p&gt;Podemos logar todas as exceções não tratadas para irmos resolvendo ao longo do tempo, para fazer isso é simples, vamos ver como isso ficaria na nossa função &lt;cite&gt;add&lt;/cite&gt;:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="o"&gt;...&lt;/span&gt;&lt;span class="n"&gt;linhas&lt;/span&gt; &lt;span class="n"&gt;omitidas&lt;/span&gt;&lt;span class="o"&gt;...&lt;/span&gt;
 
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;add&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;add&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="k"&gt;try&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
         &lt;span class="n"&gt;logging&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;debug&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;paramethers: x=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;, y=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;format&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
         &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;+&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
@@ -1055,7 +1050,7 @@ TypeError: unsupported operand type(s) for +: &amp;#39;int&amp;#39; and &amp;#39
 &lt;p&gt;Perceba que usamos o &lt;cite&gt;raise&lt;/cite&gt; após logar a exceção para propagar a exceção, pois quando ela é uma exceção desconhecida não podemos ignorá-la, o código abaixo é considerado uma má prática:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c1"&gt;# ISSO NÃO DEVE SER FEITO&lt;/span&gt;
 
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;add&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;add&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="k"&gt;try&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
         &lt;span class="n"&gt;logging&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;debug&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;paramethers: x=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;, y=&lt;/span&gt;&lt;span class="si"&gt;{}&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;format&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;x&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
         &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;x&lt;/span&gt; &lt;span class="o"&gt;+&lt;/span&gt; &lt;span class="n"&gt;y&lt;/span&gt;
@@ -1080,7 +1075,7 @@ TypeError: unsupported operand type(s) for +: &amp;#39;int&amp;#39; and &amp;#39
 &lt;li&gt;&lt;a class="reference external" href="https://docs.python.org/3/howto/logging.html"&gt;Logging HOWTO&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-</content><category term="log"></category><category term="python"></category></entry><entry><title>Problemas com sequences no PostgreSQL usando Django</title><link href="http://blog.abraseucodigo.com.br/problemas-com-postgres-django-sequences.html" rel="alternate"></link><published>2016-12-22T10:58:00-02:00</published><updated>2016-12-22T10:58:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-12-22:/problemas-com-postgres-django-sequences.html</id><summary type="html">&lt;p class="first last"&gt;Sua sequence não incrementa corretamente, este post pode te ajudar&lt;/p&gt;
+</content><category term="Log"/><category term="log"/><category term="python"/></entry><entry><title>Problemas com sequences no PostgreSQL usando Django</title><link href="http://blog.abraseucodigo.com.br/problemas-com-postgres-django-sequences.html" rel="alternate"/><published>2016-12-22T10:58:00-02:00</published><updated>2016-12-22T10:58:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-12-22:/problemas-com-postgres-django-sequences.html</id><summary type="html">&lt;p class="first last"&gt;Sua sequence não incrementa corretamente, este post pode te ajudar&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Tive um problema bem estranho estes dias, fui criar um novo objeto de model Django e persistí-lo no banco com o método &lt;cite&gt;.save()&lt;/cite&gt; (como todos vocês devem fazer milhares de vezes por dia), porém isso não aconteceu e recebi um erro deste tipo:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;IntegrityError: duplicate key value violates unique constraint &amp;quot;core_pessoa_pkey&amp;quot;
 DETAIL:  Key (id)=(2) already exists.
@@ -1180,7 +1175,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;E tudo funcionou normalmente de novo como deveria ser!! Dúvidas/sugestões e críticas?? Use essa caixinha mágica ai em baixo :)&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="django"></category><category term="postgresql"></category><category term="sequences"></category></entry><entry><title>Resolução exercício: 03 - Blackjack parte 01 - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/resolucao-03-blackjack-parte-01-grupo-de-estudos-python.html" rel="alternate"></link><published>2016-04-10T23:53:00-03:00</published><updated>2016-04-10T23:53:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-04-10:/resolucao-03-blackjack-parte-01-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Resolução do exercício blackjack parte 1 passado no Grupo de Estudos Python&lt;/p&gt;
+</content><category term="Django"/><category term="python"/><category term="django"/><category term="postgresql"/><category term="sequences"/></entry><entry><title>Resolução exercício: 03 - Blackjack parte 01 - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/resolucao-03-blackjack-parte-01-grupo-de-estudos-python.html" rel="alternate"/><published>2016-04-10T23:53:00-03:00</published><updated>2016-04-10T23:53:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-04-10:/resolucao-03-blackjack-parte-01-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Resolução do exercício blackjack parte 1 passado no Grupo de Estudos Python&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Como este exercício foi complexo, a resolução é em forma de vídeo!&lt;/p&gt;
 &lt;div class="section" id="para-voce-meu-amigo-leitor"&gt;
 &lt;h2&gt;Para você meu amigo leitor ...&lt;/h2&gt;
@@ -1215,7 +1210,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;p&gt;Dúvidas? Críticas? Sugestões? Sempre são bem vindas! Comenta ai!&lt;/p&gt;
 &lt;p&gt;That's all folks!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="exercício"></category><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category></entry><entry><title>Exercício: 04 - Agenda Pythônica - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/exercicio-04-agenda-pythonica-grupo-de-estudos-python.html" rel="alternate"></link><published>2016-04-10T23:14:00-03:00</published><updated>2016-04-10T23:14:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-04-10:/exercicio-04-agenda-pythonica-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Exercício para resolução&lt;/p&gt;
+</content><category term="Python"/><category term="exercício"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/></entry><entry><title>Exercício: 04 - Agenda Pythônica - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/exercicio-04-agenda-pythonica-grupo-de-estudos-python.html" rel="alternate"/><published>2016-04-10T23:14:00-03:00</published><updated>2016-04-10T23:14:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-04-10:/exercicio-04-agenda-pythonica-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Exercício para resolução&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Vamos fazer uma agenda!&lt;/p&gt;
 &lt;div class="section" id="passo-a-passo"&gt;
 &lt;h2&gt;Passo a passo...&lt;/h2&gt;
@@ -1256,7 +1251,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;ls
 &lt;span class="go"&gt;agenda.py&lt;/span&gt;
 
-&lt;span class="gp"&gt;$ &lt;/span&gt;python agenda.py
+&lt;span class="gp"&gt;$ &lt;/span&gt;python&lt;span class="w"&gt; &lt;/span&gt;agenda.py
 &lt;span class="go"&gt;Digite um campo novo [c=cancelar]: nome&lt;/span&gt;
 &lt;span class="go"&gt;Digite um campo novo [c=cancelar]: dia&lt;/span&gt;
 &lt;span class="go"&gt;Digite um campo novo [c=cancelar]: compromisso&lt;/span&gt;
@@ -1267,7 +1262,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;span class="gp"&gt;$ &lt;/span&gt;ls
 &lt;span class="go"&gt;agenda.py  structure.json&lt;/span&gt;
 
-&lt;span class="gp"&gt;$ &lt;/span&gt;python agenda.py
+&lt;span class="gp"&gt;$ &lt;/span&gt;python&lt;span class="w"&gt; &lt;/span&gt;agenda.py
 &lt;span class="go"&gt;O que deseja fazer?&lt;/span&gt;
 &lt;span class="go"&gt;1. Acrescentar compromissos&lt;/span&gt;
 &lt;span class="go"&gt;2. Ler compromissos&lt;/span&gt;
@@ -1308,7 +1303,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;p&gt;Semana que vem posto a resolução!&lt;/p&gt;
 &lt;p&gt;That's all folks!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="exercício"></category><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category></entry><entry><title>O que são métodos/funções in-place no Python?</title><link href="http://blog.abraseucodigo.com.br/o-que-sao-metodos-funcoes-inplace-no-python.html" rel="alternate"></link><published>2016-04-04T16:36:00-03:00</published><updated>2016-04-04T16:36:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-04-04:/o-que-sao-metodos-funcoes-inplace-no-python.html</id><summary type="html">&lt;p class="first last"&gt;O que são estes métodos in-place? Onde vivem? Do que se alimentam?&lt;/p&gt;
+</content><category term="Python"/><category term="exercício"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/></entry><entry><title>O que são métodos/funções in-place no Python?</title><link href="http://blog.abraseucodigo.com.br/o-que-sao-metodos-funcoes-inplace-no-python.html" rel="alternate"/><published>2016-04-04T16:36:00-03:00</published><updated>2016-04-04T16:36:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-04-04:/o-que-sao-metodos-funcoes-inplace-no-python.html</id><summary type="html">&lt;p class="first last"&gt;O que são estes métodos in-place? Onde vivem? Do que se alimentam?&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Métodos/funções in-place no Python são carinhas que alteram o objeto original ao executar determinada funcionalidade.&lt;/p&gt;
 &lt;div class="section" id="in-place"&gt;
 &lt;h2&gt;IN PLACE&lt;/h2&gt;
@@ -1319,7 +1314,7 @@ DETAIL:  Key (id)=(1) already exists.
 
 &lt;span class="go"&gt;IPython 4.1.2 -- An enhanced Interactive Python.&lt;/span&gt;
 &lt;span class="go"&gt;?         -&amp;gt; Introduction and overview of IPython&amp;#39;s features.&lt;/span&gt;
-&lt;span class="gp"&gt;%&lt;/span&gt;quickref -&amp;gt; Quick reference.
+&lt;span class="gp"&gt;%&lt;/span&gt;quickref&lt;span class="w"&gt; &lt;/span&gt;-&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;Quick&lt;span class="w"&gt; &lt;/span&gt;reference.
 &lt;span class="go"&gt;help      -&amp;gt; Python&amp;#39;s own help system.&lt;/span&gt;
 &lt;span class="go"&gt;object?   -&amp;gt; Details about &amp;#39;object&amp;#39;, use &amp;#39;object??&amp;#39; for extra details.&lt;/span&gt;
 
@@ -1418,7 +1413,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;p&gt;Entender o que é um método/função IN PLACE e como isso funciona no Python é muito importante para o aprendizado da linguagem e também evita o aparecimento de bugs :P.&lt;/p&gt;
 &lt;p&gt;That's all folks&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="inplace"></category><category term="metodos"></category><category term="builtin"></category><category term="in-place"></category></entry><entry><title>Exercício: 03 - Blackjack parte 01 - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/exercicio-03-blackjack-parte-01-grupo-de-estudos-python.html" rel="alternate"></link><published>2016-03-22T20:49:00-03:00</published><updated>2016-03-22T20:49:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-22:/exercicio-03-blackjack-parte-01-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Exercício para resolução passado no Grupo de Estudos Python&lt;/p&gt;
+</content><category term="Python"/><category term="python"/><category term="inplace"/><category term="metodos"/><category term="builtin"/><category term="in-place"/></entry><entry><title>Exercício: 03 - Blackjack parte 01 - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/exercicio-03-blackjack-parte-01-grupo-de-estudos-python.html" rel="alternate"/><published>2016-03-22T20:49:00-03:00</published><updated>2016-03-22T20:49:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-22:/exercicio-03-blackjack-parte-01-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Exercício para resolução passado no Grupo de Estudos Python&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Como exercício desta semana gostaria que vocês começassem a implementação de um jogo de Blackjack, também conhecido como 21 (aqui no Brasil).&lt;/p&gt;
 &lt;p&gt;As regras do Blackjack que usaremos como base são essas da &lt;a class="reference external" href="https://pt.wikipedia.org/wiki/Blackjack"&gt;Wikipédia&lt;/a&gt;. Também tem um joguinho pronto nos jogos da UOL que pode ser usado para entender melhor como é o jogo, &lt;a class="reference external" href="http://jogosonline.uol.com.br/blackjack_2654.html"&gt;clique aqui&lt;/a&gt; pra ver o jogo.&lt;/p&gt;
 &lt;div class="section" id="recomendacoes"&gt;
@@ -1443,10 +1438,10 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;span class="sd"&gt;&amp;gt;&amp;gt;&amp;gt; deck[0:10] != ten_firsts&lt;/span&gt;
 &lt;span class="sd"&gt;True&lt;/span&gt;
 &lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;random&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;random&lt;/span&gt;
 
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;create_deck&lt;/span&gt;&lt;span class="p"&gt;():&lt;/span&gt;
-    &lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;This function create an deck with 52 cards&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;create_deck&lt;/span&gt;&lt;span class="p"&gt;():&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;This function create an deck with 52 cards&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
     &lt;span class="n"&gt;numbers&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;A&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;2&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;3&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;4&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;5&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;6&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
                &lt;span class="s2"&gt;&amp;quot;7&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;8&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;9&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;10&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;Q&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;J&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
                &lt;span class="s2"&gt;&amp;quot;K&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;]&lt;/span&gt;
@@ -1458,8 +1453,8 @@ DETAIL:  Key (id)=(1) already exists.
             &lt;span class="n"&gt;deck&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;append&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="si"&gt;{}{}&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;format&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;number&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;suit&lt;/span&gt;&lt;span class="p"&gt;))&lt;/span&gt;
     &lt;span class="k"&gt;return&lt;/span&gt; &lt;span class="n"&gt;deck&lt;/span&gt;
 
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;shuffle&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;deck&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
-    &lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;This function shuffle one deck&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;shuffle&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;deck&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;&lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;This function shuffle one deck&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
     &lt;span class="n"&gt;deck&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;random&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;shuffle&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;deck&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 
 &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="vm"&gt;__name__&lt;/span&gt; &lt;span class="o"&gt;==&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;__main__&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
@@ -1506,7 +1501,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;p&gt;Então... mãos a obra.&lt;/p&gt;
 &lt;p&gt;That's all folks.&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="exercício"></category><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category></entry><entry><title>Resolução exercício: 02 - Média de alunos - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/resolucao-02-media-de-alunos-grupo-de-estudos-python.html" rel="alternate"></link><published>2016-03-16T21:56:00-03:00</published><updated>2016-03-16T21:56:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-16:/resolucao-02-media-de-alunos-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Resolução do exercício média de alunos passado no Grupo de Estudos Python&lt;/p&gt;
+</content><category term="Python"/><category term="exercício"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/></entry><entry><title>Resolução exercício: 02 - Média de alunos - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/resolucao-02-media-de-alunos-grupo-de-estudos-python.html" rel="alternate"/><published>2016-03-16T21:56:00-03:00</published><updated>2016-03-16T21:56:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-16:/resolucao-02-media-de-alunos-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Resolução do exercício média de alunos passado no Grupo de Estudos Python&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Dia 07/03 postei um exercício para resolução, fazer um cálculo de média ponderada de notas de alunos, o post contendo o enunciado pode ser &lt;a class="reference external" href="http://blog.abraseucodigo.com.br/exercicio-02-media-de-alunos-grupo-de-estudos-python.html"&gt;visto aqui&lt;/a&gt;.&lt;/p&gt;
 &lt;div class="section" id="o-codigo-lixo-que-eu-fiz-no-hangout"&gt;
 &lt;h2&gt;O código lixo que eu fiz no Hangout&lt;/h2&gt;
@@ -1765,7 +1760,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;/pre&gt;&lt;/div&gt;
 &lt;p&gt;Agora sim! Ficou um script clean, mais pythônico do que era antes. De 6 loops reduzi para 2 loops somente.&lt;/p&gt;
 &lt;p&gt;A criação de um dicionário dinamicamente ainda é usada na linha &lt;tt class="docutils literal"&gt;numerador[aluno] = 0&lt;/tt&gt; porém de forma bem mais simples, somente é inicializado com 0 para poder ir somando as notas do aluno no numerador da nossa equação. Para entender como ficou a estrutura do nosso dicionário numerador veja o exemplo abaixo:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;python media_alunos_dict.py
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;python&lt;span class="w"&gt; &lt;/span&gt;media_alunos_dict.py
 &lt;span class="go"&gt;Aluno:  Rafael1&lt;/span&gt;
 &lt;span class="go"&gt;Digite a nota do 1 Bim: 7&lt;/span&gt;
 &lt;span class="go"&gt;Digite a nota do 2 Bim: 5&lt;/span&gt;
@@ -1793,7 +1788,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;p&gt;Espero que ao final dessa solução refatorada do live coding que rolou na &lt;a class="reference external" href="https://www.youtube.com/watch?v=kZbIeqcycPU"&gt;aula 04&lt;/a&gt;, você tenha entendido mais coisas sobre listas, dicionários e estruturas de repetição. Caso tenha alguma dúvida/sugestão/crítica comenta ai.&lt;/p&gt;
 &lt;p&gt;That's all folks!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="exercício"></category><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category><category term="estruturas de repetição"></category><category term="for"></category><category term="lista"></category><category term="dicionários"></category></entry><entry><title>Resolução exercício: 01 - Calculadora básica - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/resolucao-01-calculadora-basica-grupo-de-estudos.html" rel="alternate"></link><published>2016-03-16T20:54:00-03:00</published><updated>2016-03-16T20:54:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-16:/resolucao-01-calculadora-basica-grupo-de-estudos.html</id><summary type="html">&lt;p class="first last"&gt;Resolução do exercício calculadora básica usando um pouco de tratamento de exceções&lt;/p&gt;
+</content><category term="Python"/><category term="exercício"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/><category term="estruturas de repetição"/><category term="for"/><category term="lista"/><category term="dicionários"/></entry><entry><title>Resolução exercício: 01 - Calculadora básica - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/resolucao-01-calculadora-basica-grupo-de-estudos.html" rel="alternate"/><published>2016-03-16T20:54:00-03:00</published><updated>2016-03-16T20:54:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-16:/resolucao-01-calculadora-basica-grupo-de-estudos.html</id><summary type="html">&lt;p class="first last"&gt;Resolução do exercício calculadora básica usando um pouco de tratamento de exceções&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Dia 29/02 postei um exercício para resolução, uma calculadora básica, o post contendo o enunciado pode ser &lt;a class="reference external" href="http://blog.abraseucodigo.com.br/exercicio-01-calculadora-basica-grupo-de-estudos-python.html"&gt;visto aqui&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Resolução simples do exercício:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c1"&gt;# -*- coding: utf-8 -*-&lt;/span&gt;
@@ -1823,7 +1818,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;li&gt;A divisão por 0 também causará uma exceção, mas desta vez do tipo ZeroDivisionError.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;p&gt;Vamos visualizar estes erros na prática:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;python calculadora.py
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;python&lt;span class="w"&gt; &lt;/span&gt;calculadora.py
 &lt;span class="go"&gt;Qual operação deseja fazer? ( * / - +)&lt;/span&gt;
 &lt;span class="go"&gt;*&lt;/span&gt;
 &lt;span class="go"&gt;Digite operando1:&lt;/span&gt;
@@ -1835,7 +1830,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;span class="go"&gt;    resultado = float(operando1) * float(operando2)&lt;/span&gt;
 &lt;span class="go"&gt;ValueError: could not convert string to float: &amp;#39;a&amp;#39;&lt;/span&gt;
 &lt;/pre&gt;&lt;/div&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;python calculadora.py
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;python&lt;span class="w"&gt; &lt;/span&gt;calculadora.py
 &lt;span class="go"&gt;Qual operação deseja fazer? ( * / - +)&lt;/span&gt;
 &lt;span class="go"&gt;/&lt;/span&gt;
 &lt;span class="go"&gt;Digite operando1:&lt;/span&gt;
@@ -1850,7 +1845,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;p&gt;Como tratar estes erros de forma bem simples? Basta fazer algumas modificações, vejamos esta resolução que utiliza try / except:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c1"&gt;# -*- coding: utf-8 -*-&lt;/span&gt;
 
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;sys&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;sys&lt;/span&gt;
 &lt;span class="n"&gt;operacao&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="nb"&gt;input&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Qual operação deseja fazer? ( * / - +)&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 
 &lt;span class="k"&gt;try&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
@@ -1887,7 +1882,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;p&gt;Esta imagem da uma noção bem bacana de como analisar erros comuns no Python. Abaixo deixo outra versão do código que também funcionaria tranquilamente, mas desta vez verificando se o operando 2 é um número 0:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c1"&gt;# -*- coding: utf-8 -*-&lt;/span&gt;
 
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="nn"&gt;sys&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;sys&lt;/span&gt;
 &lt;span class="n"&gt;operacao&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="nb"&gt;input&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Qual operação deseja fazer? ( * / - +)&lt;/span&gt;&lt;span class="se"&gt;\n&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 
 &lt;span class="k"&gt;try&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
@@ -1921,7 +1916,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;p&gt;E ai gostaram? Deixem suas críticas/sugestões e dúvidas abaixo do post e lembre-se que nenhuma dúvida é ruim, o ruim é você permanecer com ela.&lt;/p&gt;
 &lt;p&gt;That's all folks!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="exercício"></category><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category><category term="try"></category><category term="except"></category><category term="tratamento de exceções"></category></entry><entry><title>Exercício: 02 - Média de alunos - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/exercicio-02-media-de-alunos-grupo-de-estudos-python.html" rel="alternate"></link><published>2016-03-07T23:43:00-03:00</published><updated>2016-03-07T23:43:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-07:/exercicio-02-media-de-alunos-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Exercício para resolução passado no Grupo de Estudos Python&lt;/p&gt;
+</content><category term="Python"/><category term="exercício"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/><category term="try"/><category term="except"/><category term="tratamento de exceções"/></entry><entry><title>Exercício: 02 - Média de alunos - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/exercicio-02-media-de-alunos-grupo-de-estudos-python.html" rel="alternate"/><published>2016-03-07T23:43:00-03:00</published><updated>2016-03-07T23:43:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-07:/exercicio-02-media-de-alunos-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Exercício para resolução passado no Grupo de Estudos Python&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Receba a nota (de 0 a 10) de 6 bimestres de 2 alunos, realize uma média ponderada de notas para cada aluno, sabendo que cada bimestre tem pesos diferentes:&lt;/p&gt;
 &lt;ul class="simple"&gt;
 &lt;li&gt;Primeiro bimestre: peso 2&lt;/li&gt;
@@ -1946,7 +1941,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;/ul&gt;
 &lt;p&gt;Para facilitar a resolução pense em dicionários, listas, tuplas e estruturas de repetição (for e while).&lt;/p&gt;
 &lt;p&gt;Semana que vem posto a resolução (todas as resoluções que conseguirmos).&lt;/p&gt;
-</content><category term="exercício"></category><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category></entry><entry><title>Você conhece o Grupy-SP ??</title><link href="http://blog.abraseucodigo.com.br/voce-conhece-o-grupy-sp.html" rel="alternate"></link><published>2016-03-01T19:45:00-03:00</published><updated>2016-03-01T19:45:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-01:/voce-conhece-o-grupy-sp.html</id><summary type="html">&lt;p class="first last"&gt;Explicando um brevemente o funcionamento do Grupy-SP.&lt;/p&gt;
+</content><category term="Python"/><category term="exercício"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/></entry><entry><title>Você conhece o Grupy-SP ??</title><link href="http://blog.abraseucodigo.com.br/voce-conhece-o-grupy-sp.html" rel="alternate"/><published>2016-03-01T19:45:00-03:00</published><updated>2016-03-01T19:45:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-03-01:/voce-conhece-o-grupy-sp.html</id><summary type="html">&lt;p class="first last"&gt;Explicando um brevemente o funcionamento do Grupy-SP.&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;O Grupy-SP é um Grupo de Python que se reune em São Paulo (capital e interior também) mensalmente (geralmente) para unir as pessoas da comunidade Python, mas não só de Python, pois essa galera é bem receptiva.&lt;/p&gt;
 &lt;div class="section" id="como-sei-quando-acontecera-um-encontros"&gt;
 &lt;h2&gt;Como sei quando acontecerá um encontros?&lt;/h2&gt;
@@ -2004,7 +1999,7 @@ DETAIL:  Key (id)=(1) already exists.
 &lt;/ul&gt;
 &lt;p&gt;That's all folks!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="grupy-sp"></category><category term="python"></category><category term="grupo de python"></category><category term="são paulo"></category></entry><entry><title>Exercício: 01 - Calculadora básica - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/exercicio-01-calculadora-basica-grupo-de-estudos-python.html" rel="alternate"></link><published>2016-02-29T23:43:00-03:00</published><updated>2016-02-29T23:43:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-29:/exercicio-01-calculadora-basica-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Exercício para resolução passado no Grupo de Estudos Python&lt;/p&gt;
+</content><category term="Python"/><category term="grupy-sp"/><category term="python"/><category term="grupo de python"/><category term="são paulo"/></entry><entry><title>Exercício: 01 - Calculadora básica - Grupo de Estudos Python</title><link href="http://blog.abraseucodigo.com.br/exercicio-01-calculadora-basica-grupo-de-estudos-python.html" rel="alternate"/><published>2016-02-29T23:43:00-03:00</published><updated>2016-02-29T23:43:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-29:/exercicio-01-calculadora-basica-grupo-de-estudos-python.html</id><summary type="html">&lt;p class="first last"&gt;Exercício para resolução passado no Grupo de Estudos Python&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Baseado no script abaixo:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="c1"&gt;# -*- coding: utf-8 -*-&lt;/span&gt;
 
@@ -2024,7 +2019,7 @@ Se precisar de ajuda para resolver o exercício me contate ou assista o vídeo (
 &lt;p&gt;Se você quiser estudar um pouquinho mais e não somente resolver o exercício você poderá acrescentar novas funcionalidades a nossa calculadora, tais como: fazer exponenciação, calcular seno, calcular coseno ... etc&lt;/p&gt;
 &lt;p&gt;Para facilitar seu divertimento use a biblioteca &lt;a class="reference external" href="https://docs.python.org/3.5/library/math.html"&gt;math&lt;/a&gt; padrão do Python.&lt;/p&gt;
 &lt;p&gt;Você poderá ver a &lt;a class="reference external" href="http://blog.abraseucodigo.com.br/resolucao-01-calculadora-basica-grupo-de-estudos.html"&gt;resolução aqui&lt;/a&gt;.&lt;/p&gt;
-</content><category term="exercício"></category><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category></entry><entry><title>Instalando qualquer versão do Python no Linux/Mac OSX utilizando pyenv</title><link href="http://blog.abraseucodigo.com.br/instalando-qualquer-versao-do-python-no-linux-macosx-utilizando-pyenv.html" rel="alternate"></link><published>2016-02-24T21:21:00-03:00</published><updated>2016-02-24T21:21:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-24:/instalando-qualquer-versao-do-python-no-linux-macosx-utilizando-pyenv.html</id><summary type="html">&lt;p class="first last"&gt;Muitos tem a dúvida de como instalar Python no Linux e Mac OSX, hoje vou postar aqui um passo a passo bem básico pra que você consiga instalar Python 3.5 (e qualquer outra) no Linux e com poucas modificações também no Mac OSX&lt;/p&gt;
+</content><category term="Python"/><category term="exercício"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/></entry><entry><title>Instalando qualquer versão do Python no Linux/Mac OSX utilizando pyenv</title><link href="http://blog.abraseucodigo.com.br/instalando-qualquer-versao-do-python-no-linux-macosx-utilizando-pyenv.html" rel="alternate"/><published>2016-02-24T21:21:00-03:00</published><updated>2016-02-24T21:21:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-24:/instalando-qualquer-versao-do-python-no-linux-macosx-utilizando-pyenv.html</id><summary type="html">&lt;p class="first last"&gt;Muitos tem a dúvida de como instalar Python no Linux e Mac OSX, hoje vou postar aqui um passo a passo bem básico pra que você consiga instalar Python 3.5 (e qualquer outra) no Linux e com poucas modificações também no Mac OSX&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Muitos tem a dúvida de como instalar Python no Linux e Mac OSX, hoje vou postar aqui um passo a passo bem básico pra que você consiga instalar Python 3.5 (e qualquer outra) no Linux e com poucas modificações também no Mac OSX.&lt;/p&gt;
 &lt;p&gt;Não abordarei especificamente o passo a passo para realizar a instalação no Mac OSX, pois no atual momento não disponho de um computador com tal Sistema operacional em mãos. Porém já ajudei alguns amigos a realizar o procedimento mostrado neste post também no Mac OSX, e sem muitas dores extras conseguimos realizar estes mesmos procedimentos no Mac OSX.&lt;/p&gt;
 &lt;p&gt;Vou usar como Linux base a distribuição Debian (a qual gosto muito) na versão Jessie 8.3.0. Estou especificando a versão do Debian e a versão do Python (estável) pois como ambos evoluem com o tempo (e muito rapidamente) então creio eu que logo esse post irá ficar velho.&lt;/p&gt;
@@ -2212,7 +2207,7 @@ Type &amp;quot;help&amp;quot;, &amp;quot;copyright&amp;quot;, &amp;quot;credits&
 &lt;li&gt;&lt;a class="reference external" href="https://github.com/yyuu/pyenv/wiki/Common-build-problems"&gt;Problemas que você pode vir a encarar&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="linux"></category><category term="instalar python"></category><category term="pyenv"></category></entry><entry><title>Python uma linguagem de tipagem dinâmica e forte</title><link href="http://blog.abraseucodigo.com.br/python-uma-linguagem-de-tipagem-dinamica-e-forte.html" rel="alternate"></link><published>2016-02-23T22:43:00-03:00</published><updated>2016-02-23T22:43:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-23:/python-uma-linguagem-de-tipagem-dinamica-e-forte.html</id><summary type="html">&lt;p class="first last"&gt;O que significa tipagem dinâmica? E tipagem forte?&lt;/p&gt;
+</content><category term="Python"/><category term="python"/><category term="linux"/><category term="instalar python"/><category term="pyenv"/></entry><entry><title>Python uma linguagem de tipagem dinâmica e forte</title><link href="http://blog.abraseucodigo.com.br/python-uma-linguagem-de-tipagem-dinamica-e-forte.html" rel="alternate"/><published>2016-02-23T22:43:00-03:00</published><updated>2016-02-23T22:43:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-23:/python-uma-linguagem-de-tipagem-dinamica-e-forte.html</id><summary type="html">&lt;p class="first last"&gt;O que significa tipagem dinâmica? E tipagem forte?&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Todos que começam a estudar Python lêem que &amp;quot;Python é uma linguagem de tipagem dinâmica e forte&amp;quot; mas o que isso significa?&lt;/p&gt;
 &lt;div class="section" id="tipagem-dinamica"&gt;
 &lt;h2&gt;Tipagem dinâmica&lt;/h2&gt;
@@ -2268,7 +2263,7 @@ Autor: Luiz Eduardo Borges
 Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.wordpress.com/python/"&gt;site&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Também tem um &lt;a class="reference external" href="https://www.destroyallsoftware.com/talks/wat"&gt;vídeo&lt;/a&gt; muito interessante (e bem curtinho) que mostra mais coisas a respeito de como outras linguagens tratam alguns casos bem bizarros (alguns envolvendo tipagem fraca/forte estática/dinâmica).&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="tipagem dinâmica"></category><category term="tipagem forte"></category></entry><entry><title>Segunda chamada para o curso introdutório de Python</title><link href="http://blog.abraseucodigo.com.br/segunda-chamada-para-o-curso-introdutorio-de-python.html" rel="alternate"></link><published>2016-02-20T22:25:00-02:00</published><updated>2016-02-20T22:25:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-20:/segunda-chamada-para-o-curso-introdutorio-de-python.html</id><summary type="html">&lt;p class="first last"&gt;Começa nesta segunda-feira 22/02/2016 um novo curso online introdutório de Python e totalmente gratuito&lt;/p&gt;
+</content><category term="Python"/><category term="python"/><category term="tipagem dinâmica"/><category term="tipagem forte"/></entry><entry><title>Segunda chamada para o curso introdutório de Python</title><link href="http://blog.abraseucodigo.com.br/segunda-chamada-para-o-curso-introdutorio-de-python.html" rel="alternate"/><published>2016-02-20T22:25:00-02:00</published><updated>2016-02-20T22:25:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-20:/segunda-chamada-para-o-curso-introdutorio-de-python.html</id><summary type="html">&lt;p class="first last"&gt;Começa nesta segunda-feira 22/02/2016 um novo curso online introdutório de Python e totalmente gratuito&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Começa nesta segunda-feira 22/02/2016 um novo curso online introdutório de Python e totalmente gratuito. Neste curso serão abordados aspectos básicos da linguagem de programação mais descolada do mercado &lt;img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/wink.png"&gt;&lt;/p&gt;
 &lt;div class="section" id="como-me-inscrevo"&gt;
 &lt;h2&gt;Como me inscrevo?&lt;/h2&gt;
@@ -2310,7 +2305,7 @@ Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.w
 &lt;h2&gt;Conclusão&lt;/h2&gt;
 &lt;p&gt;Espero você lá no Hangout.&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category><category term="curso de python"></category><category term="curso"></category><category term="introdução ao python"></category></entry><entry><title>Pesquisa Grupo de Estudo Python Sorocaba</title><link href="http://blog.abraseucodigo.com.br/pesquisa-grupo-de-estudo-python-sorocaba.html" rel="alternate"></link><published>2016-02-20T13:02:00-02:00</published><updated>2016-02-20T13:02:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-20:/pesquisa-grupo-de-estudo-python-sorocaba.html</id><summary type="html">&lt;p class="first last"&gt;Semana passada criei um formulário do Google para fazer uma pesquisa com as pessoas interessadas no Grupo de Estudos Python Sorocaba, agora divulgo o resultado da pesquisa aqui no blog&lt;/p&gt;
+</content><category term="Python"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/><category term="curso de python"/><category term="curso"/><category term="introdução ao python"/></entry><entry><title>Pesquisa Grupo de Estudo Python Sorocaba</title><link href="http://blog.abraseucodigo.com.br/pesquisa-grupo-de-estudo-python-sorocaba.html" rel="alternate"/><published>2016-02-20T13:02:00-02:00</published><updated>2016-02-20T13:02:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-20:/pesquisa-grupo-de-estudo-python-sorocaba.html</id><summary type="html">&lt;p class="first last"&gt;Semana passada criei um formulário do Google para fazer uma pesquisa com as pessoas interessadas no Grupo de Estudos Python Sorocaba, agora divulgo o resultado da pesquisa aqui no blog&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Semana passada criei um formulário do Google para fazer uma pesquisa com as pessoas interessadas no Grupo de Estudos Python Sorocaba, agora divulgo o resultado da pesquisa aqui no blog. Ao todo tivemos 28 pessoas interessadas no grupo que responderam a pesquisa.&lt;/p&gt;
 &lt;p&gt;Com base nesses resultados vou iniciar na próxima segunda-feira um novo curso de Python para iniciantes.&lt;/p&gt;
 &lt;div class="section" id="para-novos-membros-do-grupo"&gt;
@@ -2324,7 +2319,7 @@ Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.w
 &lt;img alt="resultado da pesquisa" src="images/pesquisa-grupo-de-estudo-python-sorocaba.png" /&gt;
 &lt;p&gt;That's all folks!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category></entry><entry><title>Django assertFormErrorCode com py.test e com TestCase</title><link href="http://blog.abraseucodigo.com.br/django-assertformerrorcode-com-pytest-e-com-testcase.html" rel="alternate"></link><published>2016-02-18T21:16:00-02:00</published><updated>2016-02-18T21:16:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-18:/django-assertformerrorcode-com-pytest-e-com-testcase.html</id><summary type="html">&lt;p class="first last"&gt;Pra que serve assertFormErrorCode do Django? Como utilizá-lo no py.test de forma tranquila?&lt;/p&gt;
+</content><category term="Python"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/></entry><entry><title>Django assertFormErrorCode com py.test e com TestCase</title><link href="http://blog.abraseucodigo.com.br/django-assertformerrorcode-com-pytest-e-com-testcase.html" rel="alternate"/><published>2016-02-18T21:16:00-02:00</published><updated>2016-02-18T21:16:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-18:/django-assertformerrorcode-com-pytest-e-com-testcase.html</id><summary type="html">&lt;p class="first last"&gt;Pra que serve assertFormErrorCode do Django? Como utilizá-lo no py.test de forma tranquila?&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Estive trabalhando em um teste hoje utilizando py.test e queria usar assertFormErrorCode padrão da suite de testes do Django, porém não queria extender meu teste de TestCase, como fazer?&lt;/p&gt;
 &lt;p&gt;Ta legal, se perdeu? Continue lendo abaixo que vou explicar o que é o assertFormErrorCode e também como utilizá-lo sem depender da suite de testes do Django.&lt;/p&gt;
 &lt;div class="section" id="introducao"&gt;
@@ -2340,11 +2335,11 @@ Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.w
 &lt;p&gt;Este assert é mais um dos asserts interessantíssimos que o Django tem na sua suite de testes. Vejamos um exemplo de como esse cara pode ser usado nos seus testes:&lt;/p&gt;
 &lt;p&gt;&lt;tt class="docutils literal"&gt;Formulário básico de inscrição&lt;/tt&gt;&lt;/p&gt;
 &lt;p&gt;&lt;tt class="docutils literal"&gt;wttd/eventex/subscriptions/forms.py&lt;/tt&gt;&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;forms&lt;/span&gt;
-&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django.core.exceptions&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;ValidationError&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;django&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;forms&lt;/span&gt;
+&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;django.core.exceptions&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;ValidationError&lt;/span&gt;
 
 
-&lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;validate_cpf&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;value&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;validate_cpf&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;value&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="k"&gt;if&lt;/span&gt; &lt;span class="ow"&gt;not&lt;/span&gt; &lt;span class="n"&gt;value&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;isdigit&lt;/span&gt;&lt;span class="p"&gt;():&lt;/span&gt;
         &lt;span class="k"&gt;raise&lt;/span&gt; &lt;span class="n"&gt;ValidationError&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;CPF deve conter apenas números&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;digits&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 
@@ -2352,7 +2347,7 @@ Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.w
         &lt;span class="k"&gt;raise&lt;/span&gt; &lt;span class="n"&gt;ValidationError&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;CPF deve ter 11 números&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;length&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 
 
-&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;SubscriptionForm&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;Form&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;SubscriptionForm&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;Form&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="n"&gt;name&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;CharField&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;label&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;Nome&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
     &lt;span class="n"&gt;cpf&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;forms&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;CharField&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;label&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;CPF&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt;
                           &lt;span class="n"&gt;validators&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="p"&gt;[&lt;/span&gt;&lt;span class="n"&gt;validate_cpf&lt;/span&gt;&lt;span class="p"&gt;])&lt;/span&gt;
@@ -2380,16 +2375,16 @@ Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.w
 &lt;p&gt;Vejamos abaixo um teste criado no Django utilizando a verificação por &lt;tt class="docutils literal"&gt;ErrorCode&lt;/tt&gt;:&lt;/p&gt;
 &lt;p&gt;&lt;tt class="docutils literal"&gt;Teste do formulário básico de inscrição&lt;/tt&gt;&lt;/p&gt;
 &lt;p&gt;&lt;tt class="docutils literal"&gt;wttd/eventex/subscriptions/tests/test_form_subscription.py&lt;/tt&gt;&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django.test&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;TestCase&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;django.test&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;TestCase&lt;/span&gt;
 
-&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;eventex.subscriptions.forms&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SubscriptionForm&lt;/span&gt;
+&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;eventex.subscriptions.forms&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;SubscriptionForm&lt;/span&gt;
 
 
-&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;SubscriptionFormTest&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;TestCase&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;SubscriptionFormTest&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;TestCase&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
     &lt;span class="o"&gt;...&lt;/span&gt; &lt;span class="n"&gt;linhas&lt;/span&gt; &lt;span class="n"&gt;omitidas&lt;/span&gt; &lt;span class="o"&gt;...&lt;/span&gt;
 
-    &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;test_cpf_is_digit&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
-        &lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;CPF must only accept digits&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
+    &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;test_cpf_is_digit&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;CPF must only accept digits&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
         &lt;span class="n"&gt;form&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;make_validated_form&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;cpf&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;ABCD5678901&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
         &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;assertFormErrorCode&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;form&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;cpf&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;digits&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
 
@@ -2417,16 +2412,16 @@ Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.w
 &lt;p&gt;Criei uma classe de teste base minha chamada &lt;tt class="docutils literal"&gt;BaseTest&lt;/tt&gt;:&lt;/p&gt;
 &lt;p&gt;&lt;tt class="docutils literal"&gt;Classe base de testes&lt;/tt&gt;&lt;/p&gt;
 &lt;p&gt;&lt;tt class="docutils literal"&gt;este cara não está no github&lt;/tt&gt;&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="kn"&gt;from&lt;/span&gt; &lt;span class="nn"&gt;django.test&lt;/span&gt; &lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Client&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="kn"&gt;from&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nn"&gt;django.test&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="n"&gt;Client&lt;/span&gt;
 
 
-&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;BaseTest&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;object&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;BaseTest&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nb"&gt;object&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
 
-    &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;setup&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+    &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;setup&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
         &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;client&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="n"&gt;Client&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt;
 
-    &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;post&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;endpoint&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;field_name&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
-        &lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
+    &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;post&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;endpoint&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;data&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;field_name&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="w"&gt;        &lt;/span&gt;&lt;span class="sd"&gt;&amp;quot;&amp;quot;&amp;quot;&lt;/span&gt;
 &lt;span class="sd"&gt;        Send post to form.&lt;/span&gt;
 
 &lt;span class="sd"&gt;            endpoint: url for endpoint to test&lt;/span&gt;
@@ -2453,8 +2448,8 @@ Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.w
 &lt;p&gt;&lt;tt class="docutils literal"&gt;este cara não está no github&lt;/tt&gt;&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="o"&gt;...&lt;/span&gt;&lt;span class="n"&gt;linhas&lt;/span&gt; &lt;span class="n"&gt;omitidas&lt;/span&gt;&lt;span class="o"&gt;...&lt;/span&gt;
 
-&lt;span class="k"&gt;class&lt;/span&gt; &lt;span class="nc"&gt;TestSubscriptionForm&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;BaseTest&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
-    &lt;span class="k"&gt;def&lt;/span&gt; &lt;span class="nf"&gt;test_post_error&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+&lt;span class="k"&gt;class&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nc"&gt;TestSubscriptionForm&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;BaseTest&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
+    &lt;span class="k"&gt;def&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nf"&gt;test_post_error&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="p"&gt;):&lt;/span&gt;
         &lt;span class="n"&gt;resp&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="n"&gt;errors&lt;/span&gt; &lt;span class="o"&gt;=&lt;/span&gt; &lt;span class="bp"&gt;self&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;post&lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;ENDPOINT&lt;/span&gt;&lt;span class="p"&gt;,&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;cpf&amp;quot;&lt;/span&gt; &lt;span class="p"&gt;:&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;ABC&amp;quot;&lt;/span&gt;&lt;span class="p"&gt;},&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;cpf&amp;#39;&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
         &lt;span class="k"&gt;assert&lt;/span&gt; &lt;span class="n"&gt;resp&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="n"&gt;status_code&lt;/span&gt; &lt;span class="o"&gt;==&lt;/span&gt; &lt;span class="mi"&gt;200&lt;/span&gt;
         &lt;span class="k"&gt;assert&lt;/span&gt; &lt;span class="s1"&gt;&amp;#39;digits&amp;#39;&lt;/span&gt; &lt;span class="ow"&gt;in&lt;/span&gt; &lt;span class="n"&gt;errors&lt;/span&gt;
@@ -2469,7 +2464,7 @@ Distribuição gratuita no &lt;a class="reference external" href="http://ark4n.w
 &lt;p&gt;Quando você não consegue usar um recurso padrão Django dentro do Django para fazer alguma coisa, nunca se esqueça que o Django é Python, e sempre você conseguirá fazer algo para contornar a situação de uma forma bacana.&lt;/p&gt;
 &lt;p&gt;Bom é isso espero que tenham gostado do post! Deixem seus comentários!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="django"></category><category term="pytest"></category><category term="testcase"></category><category term="tdd"></category></entry><entry><title>virtualenv/pip pra que servem?</title><link href="http://blog.abraseucodigo.com.br/virtualenv-pip-pra-que-servem.html" rel="alternate"></link><published>2016-02-17T21:18:00-02:00</published><updated>2016-02-17T21:18:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-17:/virtualenv-pip-pra-que-servem.html</id><summary type="html">&lt;p class="first last"&gt;Existem muitos posts pela internet afora dizendo como usar virtualenv e pip, e realmente é muito fácil. Mas para um iniciante a pergunta que vem a mente é... pra que serve virtualenv? Pra que serve pip?&lt;/p&gt;
+</content><category term="Django"/><category term="python"/><category term="django"/><category term="pytest"/><category term="testcase"/><category term="tdd"/></entry><entry><title>virtualenv/pip pra que servem?</title><link href="http://blog.abraseucodigo.com.br/virtualenv-pip-pra-que-servem.html" rel="alternate"/><published>2016-02-17T21:18:00-02:00</published><updated>2016-02-17T21:18:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-17:/virtualenv-pip-pra-que-servem.html</id><summary type="html">&lt;p class="first last"&gt;Existem muitos posts pela internet afora dizendo como usar virtualenv e pip, e realmente é muito fácil. Mas para um iniciante a pergunta que vem a mente é... pra que serve virtualenv? Pra que serve pip?&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Existem muitos posts pela internet afora dizendo como usar virtualenv e pip, e realmente é muito fácil. Mas para um iniciante a pergunta que vem a mente é... pra que serve virtualenv? Pra que serve pip?&lt;/p&gt;
 &lt;div class="section" id="explicando-para-quem-nunca-desenvolveu-em-python"&gt;
 &lt;h2&gt;Explicando para quem nunca desenvolveu em Python&lt;/h2&gt;
@@ -2621,7 +2616,7 @@ ipython==3.0.0
 &lt;li&gt;&lt;a class="reference external" href="https://docs.python.org/3/library/venv.html"&gt;Documentação oficial do Python explicando sobre virtualenv&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="virtualenv"></category><category term="pip"></category></entry><entry><title>Instalando Python 3.5 no Windows 7</title><link href="http://blog.abraseucodigo.com.br/instalando-python35-no-windows-7.html" rel="alternate"></link><published>2016-02-16T21:09:00-02:00</published><updated>2016-02-16T21:09:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-16:/instalando-python35-no-windows-7.html</id><summary type="html">&lt;p class="first last"&gt;Muitos tem a dúvida de como instalar Python no Windows, hoje vou postar aqui um passo a passo bem básico pra que você consiga instalar Python3 no Windows 7&lt;/p&gt;
+</content><category term="Python"/><category term="python"/><category term="virtualenv"/><category term="pip"/></entry><entry><title>Instalando Python 3.5 no Windows 7</title><link href="http://blog.abraseucodigo.com.br/instalando-python35-no-windows-7.html" rel="alternate"/><published>2016-02-16T21:09:00-02:00</published><updated>2016-02-16T21:09:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2016-02-16:/instalando-python35-no-windows-7.html</id><summary type="html">&lt;p class="first last"&gt;Muitos tem a dúvida de como instalar Python no Windows, hoje vou postar aqui um passo a passo bem básico pra que você consiga instalar Python3 no Windows 7&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Muitos tem a dúvida de como instalar Python no Windows, hoje vou postar aqui um passo a passo bem básico pra que você consiga instalar Python3 no Windows 7.&lt;/p&gt;
 &lt;p&gt;Estou especificando as versões do Windows e a versão do Python pois como ambos evoluem com o tempo (e muito rapidamente) então creio eu que logo esse post irá ficar velho.&lt;/p&gt;
 &lt;p&gt;Ao escrever este post também tenho conhecimento que o Windows 10 é o Windows &amp;quot;da moda&amp;quot; porém neste momento só tenho uma máquina virtual de Windows 7 e estou sem tempo para criar uma máquina virtual de Windows 10, mas pelas pesquisas e googladas na internet creio que este post também será útil para outras versões do Windows.&lt;/p&gt;
@@ -2677,7 +2672,7 @@ ipython==3.0.0
 &lt;h2&gt;Conclusão&lt;/h2&gt;
 &lt;p&gt;Não é difícil instalar Python no Windows, mas tem que se atentar a alguns detalhes bem simples. No próximo post pretendo descrever como e pra que serve o &lt;tt class="docutils literal"&gt;virtualenv&lt;/tt&gt; e &lt;tt class="docutils literal"&gt;pip&lt;/tt&gt; que você acabou de instalar.&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="windows"></category><category term="instalar python"></category></entry><entry><title>Como criar seu PaaS com Tsuru</title><link href="http://blog.abraseucodigo.com.br/como-criar-seu-paas-com-tsuru.html" rel="alternate"></link><published>2015-09-22T22:48:00-03:00</published><updated>2015-09-22T22:48:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2015-09-22:/como-criar-seu-paas-com-tsuru.html</id><summary type="html">&lt;p&gt;Como criar um PaaS simples para deploy de aplicações com Tsuru&lt;/p&gt;</summary><content type="html">&lt;p&gt;Começo este post dizendo que gostei bastante da proposta do Tsuru. &lt;/p&gt;
+</content><category term="Python"/><category term="python"/><category term="windows"/><category term="instalar python"/></entry><entry><title>Como criar seu PaaS com Tsuru</title><link href="http://blog.abraseucodigo.com.br/como-criar-seu-paas-com-tsuru.html" rel="alternate"/><published>2015-09-22T22:48:00-03:00</published><updated>2015-09-22T22:48:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2015-09-22:/como-criar-seu-paas-com-tsuru.html</id><summary type="html">&lt;p&gt;Como criar um PaaS simples para deploy de aplicações com Tsuru&lt;/p&gt;</summary><content type="html">&lt;p&gt;Começo este post dizendo que gostei bastante da proposta do Tsuru. &lt;/p&gt;
 &lt;h2&gt;Mas o que é o Tsuru?&lt;/h2&gt;
 &lt;p&gt;Tsuru é um software que você pode criar seu próprio &lt;a href="https://en.wikipedia.org/wiki/Platform_as_a_service"&gt;PaaS&lt;/a&gt; explicando de forma simples, você tem um &lt;a href="https://www.heroku.com/"&gt;Heroku&lt;/a&gt;/&lt;a href="https://www.openshift.com"&gt;Openshift&lt;/a&gt; pessoal onde você tem controle completo na máquina e você pode fazer o que bem entender.&lt;/p&gt;
 &lt;h2&gt;E pra que serve esse tal Tsuru?&lt;/h2&gt;
@@ -2723,9 +2718,8 @@ ipython==3.0.0
 &lt;h2&gt;Problemas encontrados logo no começo&lt;/h2&gt;
 &lt;p&gt;No repositório do &lt;a href="https://github.com/tsuru/now"&gt;github do Tsuru Now&lt;/a&gt; tem algumas informações faltantes a respeito da compatibilidade com os Sistemas operacionais. Lá no README ele menciona que este script funciona em Debian e Ubuntu, mas não diz a versão &lt;img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/pensive.png"&gt;.&lt;/p&gt;
 &lt;p&gt;Eu como um bom paranóico amante de Debian, fui logo criando um droplet na Digital Ocean com o Debian mais novo que encontrei o 8.1~8.2 (Jessie Stable), ai rodei o script conforme manda o README:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;# curl -sL https://raw.githubusercontent.com/tsuru/now/master/run.bash | bash
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;# curl -sL https://raw.githubusercontent.com/tsuru/now/master/run.bash | bash
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Coisa linda pra se ver.... massss... não consegui nem ir até 50% da instalação, logo de cara falta o pacote linux-image-extras-* no Debian, e adicionar repositórios começa a ficar meio impraticável pois eu como um bom paranóico, acredito, que se ele não está no repositório main alguma razão deve ter.&lt;/p&gt;
 &lt;p&gt;Eis que pensei &lt;em&gt;"pooo... se não vai Debian, os caras devem gostar de Ubuntu... vamos de Ubuntu"&lt;/em&gt;, ai novamente como um bom paranóico fui logo escolhendo a versão MAIS NOVA do Ubuntu, a versão 15.04 x64.... e adivinhem?? Problema de novo.... se não me engano com o mesmo pacote.&lt;/p&gt;
@@ -2734,58 +2728,54 @@ ipython==3.0.0
 &lt;p&gt;Ai começa meu instinto de programador maluco e fui depurando a parada. Pelo que pude ver o script não estava pegando meu ip externo adequadamente.&lt;/p&gt;
 &lt;h2&gt;Variáveis/adaptação e funcionamento completo&lt;/h2&gt;
 &lt;p&gt;Como o Tsuru Now não conseguia pegar meu ip corretamente fui lá e comecei a testar coisas de modo que fizesse o filho da mãe funcionar. Eis que por fim eu consegui, e vou dar a receita de bolo pra vocês. Clone o repositório do Tsuru Now inicialmente:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;git&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;clone&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;git&lt;/span&gt;&lt;span class="nv"&gt;@github&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nl"&gt;com&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="n"&gt;tsuru&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;now&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;git&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;git&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;clone&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;git&lt;/span&gt;&lt;span class="nv"&gt;@github&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nl"&gt;com&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="n"&gt;tsuru&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;now&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;git&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Nas primeiras linhas do script chamado &lt;code&gt;run.bash&lt;/code&gt; tem algumas variáveis interessantes:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="mf"&gt;1&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;#!&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;bin&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;bash&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;ue&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="mf"&gt;1&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;#!&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;bin&lt;/span&gt;&lt;span class="o"&gt;/&lt;/span&gt;&lt;span class="n"&gt;bash&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;ue&lt;/span&gt;
 &lt;span class="mf"&gt;2&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;
-&lt;span class="mf"&gt;3&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Copyright&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2015&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;tsuru&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;now&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;authors&lt;/span&gt;&lt;span class="mf"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;All&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;rights&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;reserved&lt;/span&gt;&lt;span class="mf"&gt;.&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;4&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Use&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;of&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;this&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;source&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;code&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;go&lt;/span&gt;&lt;span class="n"&gt;verned&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;by&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;BSD&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;style&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;5&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;license&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;that&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;can&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;be&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;found&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;in&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;LICENSE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;file&lt;/span&gt;&lt;span class="mf"&gt;.&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="mf"&gt;3&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Copyright&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="mf"&gt;2015&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;tsuru&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;now&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;authors&lt;/span&gt;&lt;span class="mf"&gt;.&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;All&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;rights&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;reserved&lt;/span&gt;&lt;span class="mf"&gt;.&lt;/span&gt;
+&lt;span class="mf"&gt;4&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;Use&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;of&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;this&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;source&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;code&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="kr"&gt;go&lt;/span&gt;&lt;span class="n"&gt;verned&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;by&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;a&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;BSD&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;style&lt;/span&gt;
+&lt;span class="mf"&gt;5&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;license&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;that&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;can&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;be&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;found&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;in&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;LICENSE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;file&lt;/span&gt;&lt;span class="mf"&gt;.&lt;/span&gt;
 &lt;span class="mf"&gt;6&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;
-&lt;span class="mf"&gt;7&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;set&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;eu&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;8&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;9&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;release&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;10&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;codename&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;11&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;host_ip&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;12&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;private_ip&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;13&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;host_name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;14&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;set_interface&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;15&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;is_debug&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;16&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;docker_node&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="mf"&gt;17&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;set_interface&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;span class="mf"&gt;7&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;set&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;eu&lt;/span&gt;
+&lt;span class="mf"&gt;8&lt;/span&gt;
+&lt;span class="mf"&gt;9&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;&lt;span class="n"&gt;release&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="mf"&gt;10&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;codename&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="mf"&gt;11&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;host_ip&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="mf"&gt;12&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;private_ip&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="mf"&gt;13&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;host_name&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="mf"&gt;14&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;set_interface&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="mf"&gt;15&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;is_debug&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="mf"&gt;16&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;docker_node&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;span class="mf"&gt;17&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;set_interface&lt;/span&gt;&lt;span class="o"&gt;=&lt;/span&gt;&lt;span class="s"&gt;&amp;quot;&amp;quot;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Destas 17 linhas as variáveis que resolveram minha vida foram &lt;code&gt;host_ip&lt;/code&gt; e &lt;code&gt;private_ip&lt;/code&gt;, nestas duas eu setei meu ip &lt;strong&gt;EXTERNO (ou seja o ip que a galera de fora da sua rede vê)&lt;/strong&gt;, caso você tenha dúvidas qual é seu ip externo recomendo olhar no site &lt;a href="https://www.whatismyip.com/"&gt;What Is My Ip?&lt;/a&gt; que lá ele vai te mostrar o seu ip externo(mas faz o favor de olhar da máquina que você está instalando o Tsuru &lt;img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/joy.png"&gt;).&lt;/p&gt;
 &lt;p&gt;Feito isso rodei o script novamente da seguinte maneira (você precisará executar como root, ou usando sudo):&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;# bash run.bash --host-ip &amp;lt;meu ip externo&amp;gt; | tee log_run.log
-&lt;/pre&gt;&lt;/div&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="gh"&gt;#&lt;/span&gt; bash run.bash --host-ip &amp;lt;meu ip externo&amp;gt; | tee log_run.log
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
-
-&lt;p&gt;Troque &amp;lt;meu ip externo&gt; pelo seu ip externo. &lt;/p&gt;
+&lt;p&gt;Troque &amp;lt;meu ip externo&amp;gt; pelo seu ip externo. &lt;/p&gt;
 &lt;p&gt;Executando esse comando vá tomar banho, comer, tomar café ou outra coisa desse tipo, pois vai demorar um pouco (calculo pelo menos uns 15 minutos caso você não use um hd SSD).&lt;/p&gt;
 &lt;p&gt;Usei o comando &lt;code&gt;| tee log_run.log&lt;/code&gt; para que ele gere um arquivo contendo todo output (erros e não erros) do script, se você quiser analisar depois como foi a instalação ficará mais fácil você ler este arquivo.&lt;/p&gt;
 &lt;h2&gt;Finish him!&lt;/h2&gt;
 &lt;p&gt;Se tudo correr bem ao fim dessa execução seu Tsuru já vai estar funcionando de forma básica pronta para testes bacaninhas. É importante em um primeiro momento alterar a senha do admin e rodar &lt;code&gt;source ~/.bashrc&lt;/code&gt; conforme manda o próprio Tsuru Now:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="err"&gt;########################&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;DONE&lt;/span&gt;&lt;span class="err"&gt;!&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;########################&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="err"&gt;########################&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;DONE&lt;/span&gt;&lt;span class="p"&gt;!&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;########################&lt;/span&gt;
 
-&lt;span class="ow"&gt;Some&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;information&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;about&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;your&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;tsuru&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nl"&gt;installation&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="nx"&gt;Some&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;information&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;about&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;your&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;tsuru&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;installation&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;
 
-&lt;span class="k"&gt;Admin&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;user&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;admin&lt;/span&gt;&lt;span class="nv"&gt;@example&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;com&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="k"&gt;Admin&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nl"&gt;password&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;admin123&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="n"&gt;PLEASE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;CHANGE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nl"&gt;RUNNING&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;tsuru&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;change&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="n"&gt;password&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="n"&gt;Target&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nl"&gt;address&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nl"&gt;http&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="o"&gt;//&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;meu&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;externo&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;8080&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;span class="n"&gt;Dashboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nl"&gt;address&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nl"&gt;http&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="o"&gt;//&amp;lt;&lt;/span&gt;&lt;span class="n"&gt;meu&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;ip&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;externo&lt;/span&gt;&lt;span class="o"&gt;&amp;gt;&lt;/span&gt;&lt;span class="err"&gt;:&lt;/span&gt;&lt;span class="mi"&gt;32768&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
+&lt;span class="nx"&gt;Admin&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;user&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;admin&lt;/span&gt;&lt;span class="err"&gt;@&lt;/span&gt;&lt;span class="nx"&gt;example&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;com&lt;/span&gt;
+&lt;span class="nx"&gt;Admin&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;password&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;admin123&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="p"&gt;(&lt;/span&gt;&lt;span class="nx"&gt;PLEASE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;CHANGE&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;RUNNING&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;tsuru&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;change&lt;/span&gt;&lt;span class="o"&gt;-&lt;/span&gt;&lt;span class="nx"&gt;password&lt;/span&gt;&lt;span class="p"&gt;)&lt;/span&gt;
+&lt;span class="nx"&gt;Target&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;address&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;http&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="c1"&gt;//&amp;lt;meu ip externo&amp;gt;:8080&lt;/span&gt;
+&lt;span class="nx"&gt;Dashboard&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;address&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;http&lt;/span&gt;&lt;span class="p"&gt;:&lt;/span&gt;&lt;span class="c1"&gt;//&amp;lt;meu ip externo&amp;gt;:32768&lt;/span&gt;
 
-&lt;span class="n"&gt;You&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;should&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;run&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="n"&gt;source&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;~/&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="n"&gt;bashrc&lt;/span&gt;&lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;on&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;your&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="k"&gt;current&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="n"&gt;terminal&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;span class="nx"&gt;You&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;should&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;run&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="nx"&gt;source&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="o"&gt;~/&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;&lt;span class="nx"&gt;bashrc&lt;/span&gt;&lt;span class="err"&gt;`&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;on&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;your&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;current&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nx"&gt;terminal&lt;/span&gt;&lt;span class="p"&gt;.&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Para alterar a senha você poderá usar o comando &lt;code&gt;tsuru change-password&lt;/code&gt;. Após você ter seu PaaS instalado e funcional recomendo assistir o vídeo do Andrews para dar seus primeiros passinhos utilizando o tsuru-cli, um vídeo ótimo para começar é este &lt;a href="https://www.youtube.com/watch?v=YD3iNEBb4t0"&gt;tsuru - fazendo deploys de forma simples e divertida&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Espero que tenha gostado do post, deixe seus comentários ali embaixo &lt;img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/point_down.png"&gt;.&lt;/p&gt;
-&lt;p&gt;Flw!&lt;/p&gt;</content><category term="deploy"></category><category term="tsuru"></category><category term="paas"></category></entry><entry><title>Grupo de Estudos Python Sorocaba</title><link href="http://blog.abraseucodigo.com.br/grupo-de-estudos-python-sorocaba.html" rel="alternate"></link><published>2015-09-19T23:43:00-03:00</published><updated>2015-09-19T23:43:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2015-09-19:/grupo-de-estudos-python-sorocaba.html</id><summary type="html">&lt;p class="first last"&gt;Grupo de estudos Python em Sorocaba aberto ao público em geral&lt;/p&gt;
+&lt;p&gt;Flw!&lt;/p&gt;</content><category term="Deploy"/><category term="deploy"/><category term="tsuru"/><category term="paas"/></entry><entry><title>Grupo de Estudos Python Sorocaba</title><link href="http://blog.abraseucodigo.com.br/grupo-de-estudos-python-sorocaba.html" rel="alternate"/><published>2015-09-19T23:43:00-03:00</published><updated>2015-09-19T23:43:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2015-09-19:/grupo-de-estudos-python-sorocaba.html</id><summary type="html">&lt;p class="first last"&gt;Grupo de estudos Python em Sorocaba aberto ao público em geral&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;Perto do dia 2 de julho de 2015 eu o Rafael Gottsfritz e o Caio Carrara tivemos a iniciativa de nos misturar ao &lt;a class="reference external" href="http://hacklab.club/"&gt;Hacklab Sorocaba&lt;/a&gt; para tentar organizar um grupo de estudos sobre variados assuntos.
 Nós queríamos trazer mais movimento de comunidades para Sorocaba e regiões próximas, visto que isso é muitíssimo popular em cidades como Campinas, São Paulo e São José dos Campos:&lt;/p&gt;
 &lt;ul class="simple"&gt;
@@ -2852,56 +2842,53 @@ Nós queríamos trazer mais movimento de comunidades para Sorocaba e regiões pr
 &lt;p&gt;Porém caso você queira entrar neste atual momento, agora, agorinha, me manda um tweet para que eu alinhe o que você precisa estudar, pois estamos indo para a aula 12 já. Mas podemos fazer novas aulas a partir da aula 1 se tiver mais gente interessada.&lt;/p&gt;
 &lt;p&gt;E ai curtiram a ideia?&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="python"></category><category term="grupo de estudos python"></category><category term="sorocaba"></category></entry><entry><title>Git squash?? WTF?</title><link href="http://blog.abraseucodigo.com.br/git-squash-wtf.html" rel="alternate"></link><published>2015-03-24T10:16:00-03:00</published><updated>2015-03-24T10:16:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2015-03-24:/git-squash-wtf.html</id><summary type="html">&lt;p&gt;Como fazer e pra que serve esse tal de git squash?&lt;/p&gt;</summary><content type="html">&lt;p&gt;Galera conforme mencionei no post anterior.. estou contribuindo com o &lt;a href="https://github.com/puppet-community/puppetboard/"&gt;puppetboard&lt;/a&gt; (mais informações no post abaixo desse :P). E fiz meu primeiro Pull Request e talz resolvendo uma questão que estava na issue para acrescentar uma nova funcionalidade ao projeto. Porém quando eu fiz meu PR (Pull Request) teve um cara que me disse o seguinte:&lt;/p&gt;
+</content><category term="Python"/><category term="python"/><category term="grupo de estudos python"/><category term="sorocaba"/></entry><entry><title>Git squash?? WTF?</title><link href="http://blog.abraseucodigo.com.br/git-squash-wtf.html" rel="alternate"/><published>2015-03-24T10:16:00-03:00</published><updated>2015-03-24T10:16:00-03:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2015-03-24:/git-squash-wtf.html</id><summary type="html">&lt;p&gt;Como fazer e pra que serve esse tal de git squash?&lt;/p&gt;</summary><content type="html">&lt;p&gt;Galera conforme mencionei no post anterior.. estou contribuindo com o &lt;a href="https://github.com/puppet-community/puppetboard/"&gt;puppetboard&lt;/a&gt; (mais informações no post abaixo desse :P). E fiz meu primeiro Pull Request e talz resolvendo uma questão que estava na issue para acrescentar uma nova funcionalidade ao projeto. Porém quando eu fiz meu PR (Pull Request) teve um cara que me disse o seguinte:&lt;/p&gt;
 &lt;p&gt;&lt;img alt="comment-github-image" src="/images/git-squash-wtf_01.png" title="comment-github-image"&gt;
 **&lt;a href="http://www.git-scm.com/book/en/v2/Git-Tools-Rewriting-History#Squashing-Commits"&gt;squash&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;Ai eu pensei como qualquer ótimo conhecedor do Git que porras é essa de squash?&lt;/p&gt;
 &lt;p&gt;O squash é uma prática utilizada para combinar mais de um commit em um commit só, desta forma eliminando "lixos" do projeto. Agora aqui neste post explicarei como raios você faz isso, pois não achei uma documentação simples que explicasse a uma pessoa normal como fazer isso, e após aprender, decidi TENTAR explicar de uma forma simples &lt;img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/smile.png"&gt;.&lt;/p&gt;
 &lt;h2&gt;O projeto&lt;/h2&gt;
 &lt;p&gt;Primeiro obviamente você precisa ter um repositório git, para isso eu criei um repositório BEEEM simples:  &lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;$ mkdir teste  
-$ &lt;span class="nb"&gt;cd&lt;/span&gt; teste  
-$ git init  
-$ &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;Rafael&amp;quot;&lt;/span&gt; &amp;gt;&amp;gt; README  
-$ git add README  
-$ git commit -m &lt;span class="s2"&gt;&amp;quot;Adicionado Rafael&amp;quot;&lt;/span&gt; 
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;mkdir&lt;span class="w"&gt; &lt;/span&gt;teste&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;cd&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;teste&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;init&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Rafael&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;add&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;commit&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Adicionado Rafael&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;
 
-$ &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;Henrique&amp;quot;&lt;/span&gt; &amp;gt;&amp;gt; README  
-$ git add README  
-$ git commit -m &lt;span class="s2"&gt;&amp;quot;Adicionado Henrique&amp;quot;&lt;/span&gt; 
+$&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Henrique&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;add&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;commit&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Adicionado Henrique&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;
 
-$ &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;da&amp;quot;&lt;/span&gt; &amp;gt;&amp;gt; README
-$ git add README  
-$ git commit -m &lt;span class="s2"&gt;&amp;quot;Adicionado da&amp;quot;&lt;/span&gt; 
+$&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;da&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;README
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;add&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;commit&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Adicionado da&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;
 
-$ &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;Silva&amp;quot;&lt;/span&gt; &amp;gt;&amp;gt; README  
-$ git add README  
-$ git commit -m &lt;span class="s2"&gt;&amp;quot;Adicionado Silva&amp;quot;&lt;/span&gt; 
+$&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Silva&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;add&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;commit&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Adicionado Silva&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;
 
-$ &lt;span class="nb"&gt;echo&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;Correia&amp;quot;&lt;/span&gt; &amp;gt;&amp;gt; README  
-$ git add README  
-$ git commit -m &lt;span class="s2"&gt;&amp;quot;Adicionado Correia&amp;quot;&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
+$&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nb"&gt;echo&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Correia&amp;quot;&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&amp;gt;&amp;gt;&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;add&lt;span class="w"&gt; &lt;/span&gt;README&lt;span class="w"&gt;  &lt;/span&gt;
+$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;commit&lt;span class="w"&gt; &lt;/span&gt;-m&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;Adicionado Correia&amp;quot;&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Feito isso terei o seguinte histórico de commits:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;$ git log --oneline  
-4c03027 Adicionado Correia  
-e23576b Adicionado Silva  
-769bda9 Adicionado da  
-2a71622 Adicionado Henrique  
-5ebadcd Adicionado Rafael
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;log&lt;span class="w"&gt; &lt;/span&gt;--oneline&lt;span class="w"&gt;  &lt;/span&gt;
+4c03027&lt;span class="w"&gt; &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Correia&lt;span class="w"&gt;  &lt;/span&gt;
+e23576b&lt;span class="w"&gt; &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Silva&lt;span class="w"&gt;  &lt;/span&gt;
+769bda9&lt;span class="w"&gt; &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;da&lt;span class="w"&gt;  &lt;/span&gt;
+2a71622&lt;span class="w"&gt; &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Henrique&lt;span class="w"&gt;  &lt;/span&gt;
+5ebadcd&lt;span class="w"&gt; &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Rafael
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2&gt;O squash&lt;/h2&gt;
 &lt;p&gt;Agora vamos imaginar que eu quero fazer um squash a partir de Henrique, ou seja quero que os commits 2a71622, 769bda9, e23576b e 4c03027 sejam um só, pois todos tratam da adição do sobrenome no arquivo README. Para isso precisarei usar o comando rebase do git no commit que eu desejo, no caso a partir do Henrique (como é a partir do Henrique deveremos pegar 1 commit antes):&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;$ git rebase -i 5ebadcd
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;rebase&lt;span class="w"&gt; &lt;/span&gt;-i&lt;span class="w"&gt; &lt;/span&gt;5ebadcd
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Após executar este comando será aberto um arquivo temporário para podermos fazer as alterações desejadas, o arquivo será similar a este abaixo:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="nt"&gt;pick&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;2a71622&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Henrique&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nt"&gt;pick&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;2a71622&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Henrique&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="nt"&gt;pick&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;769bda9&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;da&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="nt"&gt;pick&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;e23576b&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Silva&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="nt"&gt;pick&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;4c03027&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Correia&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;
@@ -2922,12 +2909,11 @@ e23576b Adicionado Silva
 &lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;However&lt;/span&gt;&lt;span class="o"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;you&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;remove&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;everything&lt;/span&gt;&lt;span class="o"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;rebase&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;will&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;be&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;aborted&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
-&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Note&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;that&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;empty&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commits&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;are&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commented&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;out&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Note&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;that&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;empty&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commits&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;are&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commented&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;out&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Neste mesmo arquivo já podemos visualizar algumas opções do que fazer com esses commits, para este post utilizaremos somente o squash, mas vale a pena conhecer as outras opções descritas abaixo de commands. Agora altere este arquivo da seguinte maneira:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="nt"&gt;pick&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;2a71622&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Henrique&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="nt"&gt;pick&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;2a71622&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Henrique&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="nt"&gt;squash&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;769bda9&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;da&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="nt"&gt;squash&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;e23576b&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Silva&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="nt"&gt;squash&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;4c03027&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Adicionado&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Correia&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;
@@ -2948,12 +2934,11 @@ e23576b Adicionado Silva
 &lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;However&lt;/span&gt;&lt;span class="o"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;if&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;you&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;remove&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;everything&lt;/span&gt;&lt;span class="o"&gt;,&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;the&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;rebase&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;will&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;be&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;aborted&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
-&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Note&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;that&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;empty&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commits&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;are&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commented&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;out&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;Note&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;that&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;empty&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commits&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;are&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commented&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;out&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;As linhas dos commits 769bda9, e23576b e 4c03027 foram mudadas para squash, portanto serão combinados ao commit que possui a o nome pick, então o commit 2a71622 agora será unido aos 3 commits abaixo dele. É importante comentar que o squash não remove os logs (mensagens dos commits) conforme a descrição do "Commands" já a opção fixup descarta os logs. Feita esta alteração basta salvar o arquivo e sair. Feito isso será apresentado outro arquivo similar a este abaixo:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;This&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;a&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;combination&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;of&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;4&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commits&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;This&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;is&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;a&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;combination&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;of&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;4&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commits&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
 &lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;The&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;first&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="nt"&gt;commit&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39;s message is:  &lt;/span&gt;
 &lt;span class="s1"&gt;Adicionado Henrique  &lt;/span&gt;
 &lt;span class="s1"&gt;# This is the 2nd commit message:  &lt;/span&gt;
@@ -2969,36 +2954,33 @@ e23576b Adicionado Silva
 &lt;span class="s1"&gt;#  &lt;/span&gt;
 &lt;span class="s1"&gt;# rebase in progress; onto 5ebadcd  &lt;/span&gt;
 &lt;span class="s1"&gt;# You are currently editing a commit while rebasing branch &amp;#39;&lt;/span&gt;&lt;span class="nt"&gt;master&lt;/span&gt;&lt;span class="s1"&gt;&amp;#39; on &amp;#39;&lt;/span&gt;&lt;span class="nt"&gt;5ebadcd&lt;/span&gt;&lt;span class="err"&gt;&amp;#39;&lt;/span&gt;&lt;span class="o"&gt;.&lt;/span&gt;&lt;span class="w"&gt;  &lt;/span&gt;
-&lt;span class="err"&gt;#&lt;/span&gt;&lt;span class="w"&gt;&lt;/span&gt;
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;span class="err"&gt;#&lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Neste arquivo você poderá mudar as mensagens de log (mensagens dos commits) caso desejar, se desejar mude alguma coisa e salve e saia do arquivo. Terminada a edição/salvamento deste arquivo você acabou o squash! Podemos ver no log como ficou a nova estrutura:&lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;$ git log --oneline  
-f4c9d80 Adicionado Henrique  
-5ebadcd Adicionado Rafael 
-&lt;/pre&gt;&lt;/div&gt;
-
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;log&lt;span class="w"&gt; &lt;/span&gt;--oneline&lt;span class="w"&gt;  &lt;/span&gt;
+f4c9d80&lt;span class="w"&gt; &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Henrique&lt;span class="w"&gt;  &lt;/span&gt;
+5ebadcd&lt;span class="w"&gt; &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Rafael&lt;span class="w"&gt; &lt;/span&gt;
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;p&gt;Ou:  &lt;/p&gt;
-&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;$ git log  
-commit f4c9d80a089ee35fca0eb7c6e5aabcb435fb9bb4  
-Author: Rafael Henrique da Silva Correia &amp;lt;rafael@abraseucodigo.com.br&amp;gt;  
-Date:   Tue Mar &lt;span class="m"&gt;24&lt;/span&gt; &lt;span class="m"&gt;11&lt;/span&gt;:08:29 &lt;span class="m"&gt;2015&lt;/span&gt; -0300  
-    Adicionado Henrique  
+&lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;code&gt;$&lt;span class="w"&gt; &lt;/span&gt;git&lt;span class="w"&gt; &lt;/span&gt;log&lt;span class="w"&gt;  &lt;/span&gt;
+commit&lt;span class="w"&gt; &lt;/span&gt;f4c9d80a089ee35fca0eb7c6e5aabcb435fb9bb4&lt;span class="w"&gt;  &lt;/span&gt;
+Author:&lt;span class="w"&gt; &lt;/span&gt;Rafael&lt;span class="w"&gt; &lt;/span&gt;Henrique&lt;span class="w"&gt; &lt;/span&gt;da&lt;span class="w"&gt; &lt;/span&gt;Silva&lt;span class="w"&gt; &lt;/span&gt;Correia&lt;span class="w"&gt; &lt;/span&gt;&amp;lt;rafael@abraseucodigo.com.br&amp;gt;&lt;span class="w"&gt;  &lt;/span&gt;
+Date:&lt;span class="w"&gt;   &lt;/span&gt;Tue&lt;span class="w"&gt; &lt;/span&gt;Mar&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;24&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;11&lt;/span&gt;:08:29&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;2015&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;-0300&lt;span class="w"&gt;  &lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Henrique&lt;span class="w"&gt;  &lt;/span&gt;
 
-    Adicionado da  
+&lt;span class="w"&gt;    &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;da&lt;span class="w"&gt;  &lt;/span&gt;
 
-    Adicionado Silva  
+&lt;span class="w"&gt;    &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Silva&lt;span class="w"&gt;  &lt;/span&gt;
 
-    Adicionado Correia
+&lt;span class="w"&gt;    &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Correia
 
-commit 5ebadcde3eb8c006bd33ee4c62f9cbb359822d6e  
-Author: Rafael Henrique da Silva Correia &amp;lt;rafael@abraseucodigo.com.br&amp;gt;  
-Date:   Tue Mar &lt;span class="m"&gt;24&lt;/span&gt; &lt;span class="m"&gt;11&lt;/span&gt;:08:14 &lt;span class="m"&gt;2015&lt;/span&gt; -0300  
-    Adicionado Rafael
-&lt;/pre&gt;&lt;/div&gt;
-
+commit&lt;span class="w"&gt; &lt;/span&gt;5ebadcde3eb8c006bd33ee4c62f9cbb359822d6e&lt;span class="w"&gt;  &lt;/span&gt;
+Author:&lt;span class="w"&gt; &lt;/span&gt;Rafael&lt;span class="w"&gt; &lt;/span&gt;Henrique&lt;span class="w"&gt; &lt;/span&gt;da&lt;span class="w"&gt; &lt;/span&gt;Silva&lt;span class="w"&gt; &lt;/span&gt;Correia&lt;span class="w"&gt; &lt;/span&gt;&amp;lt;rafael@abraseucodigo.com.br&amp;gt;&lt;span class="w"&gt;  &lt;/span&gt;
+Date:&lt;span class="w"&gt;   &lt;/span&gt;Tue&lt;span class="w"&gt; &lt;/span&gt;Mar&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;24&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;11&lt;/span&gt;:08:14&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="m"&gt;2015&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;-0300&lt;span class="w"&gt;  &lt;/span&gt;
+&lt;span class="w"&gt;    &lt;/span&gt;Adicionado&lt;span class="w"&gt; &lt;/span&gt;Rafael
+&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;
 
 &lt;h2&gt;Conclusão&lt;/h2&gt;
-&lt;p&gt;Esta prática é bem interessante e deixa o repositório do git mais limpo, é MUITO válida principalmente em projetos grandes onde se tem muitos contribuidores (principalmente em projetos open source &lt;img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/smile.png"&gt;).&lt;/p&gt;</content><category term="git"></category><category term="squash"></category><category term="github"></category></entry></feed>
+&lt;p&gt;Esta prática é bem interessante e deixa o repositório do git mais limpo, é MUITO válida principalmente em projetos grandes onde se tem muitos contribuidores (principalmente em projetos open source &lt;img style="margin-bottom: -0.25em;height:1.5em;             display:inline-block;" src="/emojis/smile.png"&gt;).&lt;/p&gt;</content><category term="GIT"/><category term="git"/><category term="squash"/><category term="github"/></entry></feed>

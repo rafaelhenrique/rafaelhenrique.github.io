@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"><title>Abra seu Código!!! - Golang</title><link href="http://blog.abraseucodigo.com.br/" rel="alternate"></link><link href="http://blog.abraseucodigo.com.br/feeds/golang.atom.xml" rel="self"></link><id>http://blog.abraseucodigo.com.br/</id><updated>2018-01-06T19:03:00-02:00</updated><entry><title>Ponteiros são legais</title><link href="http://blog.abraseucodigo.com.br/ponteiros-sao-legais.html" rel="alternate"></link><published>2018-01-06T19:03:00-02:00</published><updated>2018-01-06T19:03:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-06:/ponteiros-sao-legais.html</id><summary type="html">&lt;p class="first last"&gt;Veja aqui como ponteiros em Golang são legais!&lt;/p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Abra seu Código!!! - Golang</title><link href="http://blog.abraseucodigo.com.br/" rel="alternate"/><link href="http://blog.abraseucodigo.com.br/feeds/golang.atom.xml" rel="self"/><id>http://blog.abraseucodigo.com.br/</id><updated>2018-01-06T19:03:00-02:00</updated><entry><title>Ponteiros são legais</title><link href="http://blog.abraseucodigo.com.br/ponteiros-sao-legais.html" rel="alternate"/><published>2018-01-06T19:03:00-02:00</published><updated>2018-01-06T19:03:00-02:00</updated><author><name>Rafael Henrique da Silva Correia</name></author><id>tag:blog.abraseucodigo.com.br,2018-01-06:/ponteiros-sao-legais.html</id><summary type="html">&lt;p class="first last"&gt;Veja aqui como ponteiros em Golang são legais!&lt;/p&gt;
 </summary><content type="html">&lt;p&gt;A pouco comecei a estudar a &lt;a class="reference external" href="https://golang.org/"&gt;linguagem Go&lt;/a&gt; e como comecei bem no nível iniciante eu estou estudando os tipos e as estruturas de dados da linguagem. Achei bem legal o funcionamento da passagem de valor para as funções, TODO valor passado por padrão para uma função não altera o &amp;quot;objeto&amp;quot; original. Hein? Não entendeu? Vamos lá...&lt;/p&gt;
 &lt;div class="section" id="exemplo-de-passagem-de-valores-para-uma-funcao"&gt;
 &lt;h2&gt;Exemplo de passagem de valores para uma função&lt;/h2&gt;
 &lt;p&gt;Imagine que você vai fazer uma função bem bobinha que incrementa números, você teria algo assim:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="n"&gt;package&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;
 
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
 
 &lt;span class="n"&gt;func&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
     &lt;span class="n"&gt;number&lt;/span&gt; &lt;span class="o"&gt;:=&lt;/span&gt; &lt;span class="mi"&gt;10&lt;/span&gt;
@@ -29,7 +29,7 @@ number: 0xc42001c0d0 - 20
 &lt;p&gt;Usei o &lt;cite&gt;%p&lt;/cite&gt; para exibir o endereço de memória da variável number. Agora veja que curioso quando exibimos o endereço de memória dentro da função &lt;cite&gt;increment&lt;/cite&gt;:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="n"&gt;package&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;
 
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
 
 &lt;span class="n"&gt;func&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
     &lt;span class="n"&gt;number&lt;/span&gt; &lt;span class="o"&gt;:=&lt;/span&gt; &lt;span class="mi"&gt;10&lt;/span&gt;
@@ -59,7 +59,7 @@ number: 0xc42001c0d0 - 20
 &lt;p&gt;Vamos dar uma pequena mudada no programinha:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="n"&gt;package&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;
 
-&lt;span class="kn"&gt;import&lt;/span&gt; &lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
+&lt;span class="kn"&gt;import&lt;/span&gt;&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;fmt&amp;quot;&lt;/span&gt;
 
 &lt;span class="n"&gt;func&lt;/span&gt; &lt;span class="n"&gt;main&lt;/span&gt;&lt;span class="p"&gt;()&lt;/span&gt; &lt;span class="p"&gt;{&lt;/span&gt;
     &lt;span class="n"&gt;number&lt;/span&gt; &lt;span class="o"&gt;:=&lt;/span&gt; &lt;span class="mi"&gt;10&lt;/span&gt;
@@ -84,4 +84,4 @@ number: 0xc42009a000 - 20
 &lt;p&gt;Bacana né? Gostou? Deixa seu comentário ai ;)&lt;/p&gt;
 &lt;p&gt;Flw!&lt;/p&gt;
 &lt;/div&gt;
-</content><category term="go"></category><category term="golang"></category><category term="ponteiros"></category></entry></feed>
+</content><category term="Golang"/><category term="go"/><category term="golang"/><category term="ponteiros"/></entry></feed>
