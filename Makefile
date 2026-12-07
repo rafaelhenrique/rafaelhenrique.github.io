@@ -75,23 +75,23 @@ regenerate:
 
 serve:
 ifdef PORT
-	cd $(OUTPUTDIR) && pelican --listen --port $(PORT)
+	pelican --listen --port $(PORT)
 else
-	cd $(OUTPUTDIR) && pelican --listen
+	pelican --listen
 endif
 
 run: clean html
 ifdef PORT
-	@cd $(OUTPUTDIR) && pelican --listen --port $(PORT)
+	pelican --listen --port $(PORT)
 else
-	@cd $(OUTPUTDIR) && pelican --listen
+	pelican --listen
 endif
 
 serve-global:
 ifdef SERVER
-	cd $(OUTPUTDIR) && pelican --listen --port 80 --bind $(SERVER)
+	pelican --listen --port 80 --bind $(SERVER)
 else
-	cd $(OUTPUTDIR) && pelican --listen --port 80 0.0.0.0
+	pelican --listen --port 80 0.0.0.0
 endif
 
 
