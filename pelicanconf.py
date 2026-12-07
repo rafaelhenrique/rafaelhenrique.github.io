@@ -22,8 +22,8 @@ DEFAULT_METADATA = (
 SITENAME = "Abra seu Código!!!"
 SITEREPO = "https://github.com/rafaelhenrique/rafaelhenrique.github.io/tree/pelican"
 SITEURL = "//blog.abraseucodigo.com.br"
-SITEDESCRIPTION = "Codando, nadando, jogando world of warcraft e seguindo a vida"
-TAGLINE = "Codando, nadando, jogando world of warcraft e seguindo a vida"
+SITEDESCRIPTION = "Codando, nadando e jogando World of Warcraft"
+TAGLINE = "Codando, nadando e jogando World of Warcraft"
 
 PATH = "content"
 TIMEZONE = "America/Sao_Paulo"
