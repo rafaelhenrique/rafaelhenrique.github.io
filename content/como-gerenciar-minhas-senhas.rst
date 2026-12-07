@@ -185,7 +185,7 @@ Agora para que você possa descobrir o secret do seu serviço você pode usar qu
 
 Quando eu uso este aplicativo apontando para um código QR que os serviços de 2FA me dão eu tenho algo parecido com isso:
 
-.. image:: images/como-gerenciar-minhas-senhas.png
+.. image:: images/como-gerenciar-minhas-senhas/02.png
    :alt: imagem da app QR Reader
    :align: center
 
