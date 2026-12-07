@@ -75,7 +75,7 @@ PLUGINS = [
     "gravatar",
     "sitemap",
     "pelican_youtube",  # funciona somente com arquivos rst
-    "pelican_vimeo",  # funciona somente com arquivos rst
+    # "pelican_vimeo",  # funciona somente com arquivos rst
     "json_articles",
     "emoji",
     "gzip_cache",  # deve ser o ultimo plugin

@@ -113,13 +113,8 @@ Vou encriptar esse arquivo com uma senha mestra usando o `gpg` (nesta etapa a se
 
 Após a execução deste comando acima um novo arquivo será gerado nomeado como `passwords.gpg` este arquivo é a saída encriptada com o `gpg`. Mostrando seu conteúdo (abaixo) podemos ver que realmente ele está encriptado:
 
-.. code-block:: console
-
-    $ cat passwords.gpg
-    <jӘ�h1��ҁ�(ߠ+����a����
-                              7l3_�۔F�>��,;g��z2�qk�g`ZE�-�i��w��k���������X�d)��O���o�igi�)7>
-                                                                                                 ˳
-    �E~�3���Q̿4�  �[x+48�&�̋6g-��Xd�
+.. image:: images/como-gerenciar-minhas-senhas/01.png
+   :alt: arquivo encriptado
 
 A saída será esse monte de caracteres estranhos conforme mostrado acima. Para que nós consigamos ler esse arquivo novamente podemos executar novamente o comando `gpg` conforme mostrado abaixo (você deverá informar a senha mestra nesta etapa, caso você não a tenha informado durante esta "seção de shell"):
 
