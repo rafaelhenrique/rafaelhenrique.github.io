@@ -125,7 +125,7 @@ Eu sou um usuário de um serviço X e uso autenticação por dois fatores e para
 &lt;p&gt;Percebam que a cada vez que eu executei este comando com a secret &lt;cite&gt;xablaus&lt;/cite&gt; ele me gerou um código. Este código seria o nosso token válido para autenticação por dois fatores.&lt;/p&gt;
 &lt;p&gt;Agora para que você possa descobrir o secret do seu serviço você pode usar qualquer aplicativo que leia QR Codes (que não seja o Google Authenticator), eu atualmente uso um muito legal (que pode ser baixado no Google Play gratuitamente) chamado &lt;a class="reference external" href="https://play.google.com/store/apps/details?id=tw.mobileapp.qrcode.banner&amp;amp;hl=pt"&gt;Código QR Reader&lt;/a&gt;.&lt;/p&gt;
 &lt;p&gt;Quando eu uso este aplicativo apontando para um código QR que os serviços de 2FA me dão eu tenho algo parecido com isso:&lt;/p&gt;
-&lt;img alt="imagem da app QR Reader" class="align-center" src="images/como-gerenciar-minhas-senhas.png" /&gt;
+&lt;img alt="imagem da app QR Reader" class="align-center" src="images/como-gerenciar-minhas-senhas/02.png" /&gt;
 &lt;p&gt;Baseado no link retornado do QR Code você deverá usar somente a parte do secret que seria o código &lt;cite&gt;HKAOMWCXK6NCVIX7XHUIABCSYC3J42MQWBBDPHG2GKRELBTT5YISYYUULA7ZPOQD&lt;/cite&gt;, com esse código em mãos podemos usar o comando &lt;cite&gt;oathtool&lt;/cite&gt;:&lt;/p&gt;
 &lt;div class="highlight"&gt;&lt;pre&gt;&lt;span&gt;&lt;/span&gt;&lt;span class="gp"&gt;$ &lt;/span&gt;oathtool&lt;span class="w"&gt; &lt;/span&gt;--base32&lt;span class="w"&gt; &lt;/span&gt;--totp&lt;span class="w"&gt; &lt;/span&gt;&lt;span class="s2"&gt;&amp;quot;HKAOMWCXK6NCVIX7XHUIABCSYC3J42MQWBBDPHG2GKRELBTT5YISYYUULA7ZPOQD&amp;quot;&lt;/span&gt;
 &lt;span class="go"&gt;866946&lt;/span&gt;
